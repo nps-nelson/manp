@@ -1,128 +1,226 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InspiFlow - Générateur & Hub d'Idées Créatives</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>C'est Bizarre — L'Insolite et le Mystérieux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bizarre: {
+                            50: '#f4f1ff',
+                            100: '#ece5ff',
+                            500: '#7c3aed',
+                            600: '#6d28d9',
+                            900: '#2e1065',
+                            950: '#1e0b36'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .font-retro { font-family: 'VT323', monospace; }
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+        .glitch::before {
+            left: 2px; text-shadow: -2px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px; text-shadow: -2px 0 #00fff9, 0 2px #ff00c1; clip: rect(85px, 450px, 140px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            10% { clip: rect(112px, 9999px, 76px, 0); }
+            20% { clip: rect(85px, 9999px, 5px, 0); }
+            30% { clip: rect(27px, 9999px, 119px, 0); }
+            100% { clip: rect(10px, 9999px, 80px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(76px, 9999px, 21px, 0); }
+            15% { clip: rect(4px, 9999px, 99px, 0); }
+            30% { clip: rect(62px, 9999px, 142px, 0); }
+            100% { clip: rect(15px, 9999px, 55px, 0); }
+        }
+    </style>
 </head>
-<body>
-    <!-- En-tête -->
-    <header class="header">
-        <div class="container nav-container">
-            <div class="logo">
-                <i class="fa-solid fa-lightbulb"></i>
-                <span>InspiFlow</span>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-purple-900/40 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center shadow-lg shadow-purple-900/50 animate-pulse-slow">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xl text-purple-200"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-wider bg-gradient-to-r from-purple-400 via-indigo-300 to-pink-500 bg-clip-text text-transparent">
+                    C'EST BIZARRE
+                </span>
             </div>
-            <nav class="nav-links">
-                <a href="#generator">Générateur</a>
-                <a href="#categories">Catégories</a>
-                <a href="#submit">Proposer</a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
+                <a href="#anomalies" class="hover:text-purple-400 transition">Anomalies</a>
+                <a href="#simulateur" class="hover:text-purple-400 transition">Générateur Bizarre</a>
+                <a href="#temoignages" class="hover:text-purple-400 transition">Confidences</a>
             </nav>
+            <button onclick="declencherPhenomene()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-lg shadow-purple-600/30">
+                <i class="fa-solid fa-bolt mr-2"></i> Effet Paranormal
+            </button>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-content">
-            <span class="badge"><i class="fa-solid fa-sparkles"></i> Libérez votre créativité</span>
-            <h1>Trouvez l'étincelle pour votre prochain projet</h1>
-            <p>Plus de panne d'inspiration. Générez instantanément des concepts originaux, explorez des défis artistiques et stimulez votre imagination.</p>
-            <a href="#generator" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Générer une idée</a>
+    <section class="relative overflow-hidden py-20 lg:py-32 flex-grow">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,58,237,0.15),rgba(255,255,255,0))]"></div>
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-950/40 text-purple-300 text-xs font-semibold tracking-widest uppercase">
+                Bienvenue dans l'inexpliqué
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6">
+                Quand la réalité <br>
+                <span class="glitch bg-gradient-to-r from-purple-400 via-pink-500 to-indigo-400 bg-clip-text text-transparent" data-text="dérape complètement">
+                    dérape complètement
+                </span>
+            </h1>
+            <p class="text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+                Explorez des histoires insolites, des coïncidences quantiques, des faits scientifiques troublants et tout ce qui dépasse l'entendement.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#simulateur" class="bg-purple-600 hover:bg-purple-500 text-white font-semibold px-8 py-4 rounded-xl shadow-xl shadow-purple-900/40 transition flex items-center justify-center">
+                    Générer un fait étrange <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#anomalies" class="border border-slate-800 hover:border-purple-500/50 bg-slate-900/50 hover:bg-slate-900 text-slate-300 font-semibold px-8 py-4 rounded-xl transition flex items-center justify-center">
+                    Explorer les dossiers
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Générateur d'idées interactif -->
-    <section id="generator" class="generator-section">
-        <div class="container">
-            <h2>Générateur Aléatoire</h2>
-            <p class="subtitle">Cliquez pour obtenir un défi créatif instantané</p>
+    <!-- Anomalies Grid -->
+    <section id="anomalies" class="py-20 bg-slate-900/40 border-t border-slate-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Dossiers Classés Bizarres</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Sélection d'énigmes et de faits réels qui défient toute logique.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition group shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-purple-950 text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-radio"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">Le Signal "Wow!"</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        En 1977, un radiotéléscope a capté un signal radio intense venu de l'espace profond pendant 72 secondes. Sa source exacte reste un mystère absolu.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition group shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-purple-950 text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">L'Effet Mandela</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Comment des millions de personnes se rappellent-elles exactement du même détail historique (comme le Monopoly Man et son monocle) qui n'a pourtant jamais existé ?
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition group shadow-xl">
+                    <div class="w-12 h-12 rounded-xl bg-purple-950 text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-cat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">Le Chat de Schrödinger</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        En physique quantique, un système peut exister dans plusieurs états simultanément jusqu'à ce qu'on l'observe. Bizarre, non ?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulateur / Générateur Interactif -->
+    <section id="simulateur" class="py-20 border-t border-slate-900">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Le Générateur de Faits Bizarres</h2>
+            <p class="text-slate-400 mb-8">Cliquez sur le bouton ci-dessous pour piocher une anomalie cosmique aléatoire.</p>
             
-            <div class="card-generator">
-                <div class="idea-display" id="ideaDisplay">
-                    <i class="fa-solid fa-quote-left quote-icon"></i>
-                    <p id="ideaText">Sélectionnez une catégorie et cliquez sur le bouton magique ci-dessous pour lancer l'inspiration !</p>
+            <div class="bg-slate-900 border border-purple-500/30 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 text-purple-950/30 text-9xl font-retro select-none pointer-events-none">?</div>
+                <div id="fait-bizarre" class="text-xl font-medium text-purple-200 mb-8 min-h-[80px] flex items-center justify-center">
+                    "Les arbres communiquent entre eux sous terre grâce à un réseau souterrain de champignons qu'on appelle le Wood Wide Web."
                 </div>
-                
-                <div class="generator-controls">
-                    <select id="categorySelect">
-                        <option value="all">🌟 Toutes les catégories</option>
-                        <option value="design">🎨 Design & Art</option>
-                        <option value="tech">💻 Code & Tech</option>
-                        <option value="writing">✍️ Écriture & Storytelling</option>
-                        <option value="business">🚀 Business & Projets</option>
-                    </select>
-                    <button class="btn btn-accent" id="generateBtn">
-                        <i class="fa-solid fa-shuffle"></i> Nouvelle Idée
-                    </button>
-                </div>
+                <button onclick="genererFait()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition transform active:scale-95">
+                    <i class="fa-solid fa-shuffle mr-2"></i> Autre fait bizarre
+                </button>
             </div>
-        </div>
-    </section>
-
-    <!-- Grille des Catégories -->
-    <section id="categories" class="categories-section">
-        <div class="container">
-            <h2>Explorez par Domaine</h2>
-            <div class="grid">
-                <div class="category-card">
-                    <div class="icon-box bg-pink"><i class="fa-solid fa-palette"></i></div>
-                    <h3>Design & Art</h3>
-                    <p>UI/UX, illustrations, identité visuelle et concepts artistiques novateurs.</p>
-                </div>
-                <div class="category-card">
-                    <div class="icon-box bg-blue"><i class="fa-solid fa-code"></i></div>
-                    <h3>Code & Tech</h3>
-                    <p>Applications web, scripts utilitaires, jeux indé et défis de code originaux.</p>
-                </div>
-                <div class="category-card">
-                    <div class="icon-box bg-purple"><i class="fa-solid fa-feather"></i></div>
-                    <h3>Écriture</h3>
-                    <p>Prompts de romans, scénarios de courts métrages et concepts de blogs.</p>
-                </div>
-                <div class="category-card">
-                    <div class="icon-box bg-green"><i class="fa-solid fa-rocket"></i></div>
-                    <h3>Business</h3>
-                    <p>Idées de micro-startups, fonctionnalités SaaS et stratégies innovantes.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Soumission -->
-    <section id="submit" class="submit-section">
-        <div class="container submit-container">
-            <h2>Partagez votre idée</h2>
-            <p>Vous avez une étincelle créative à soumettre à la communauté ? Ajoutez-la ici.</p>
-            <form id="ideaForm" onsubmit="event.preventDefault(); alert('Merci ! Votre idée a bien été enregistrée.');">
-                <input type="text" placeholder="Titre de votre idée..." required>
-                <select required>
-                    <option value="">Sélectionner la catégorie</option>
-                    <option value="design">Design & Art</option>
-                    <option value="tech">Code & Tech</option>
-                    <option value="writing">Écriture</option>
-                    <option value="business">Business</option>
-                </select>
-                <textarea placeholder="Décrivez votre idée en quelques mots..." rows="4" required></textarea>
-                <button type="submit" class="btn btn-primary">Soumettre l'idée</button>
-            </form>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2025 InspiFlow - Générateur d'Idées Créatives. Propulsé par GitHub Pages.</p>
-            <div class="socials">
-                <a href="https://github.com/nps-nelson/manp" target="_blank"><i class="fa-brands fa-github"></i> Dépôt GitHub</a>
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-slate-500 text-sm">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2025 C'est Bizarre. Aucun chat quantique n'a été maltraité.</p>
+            <div class="flex space-x-6 text-slate-400">
+                <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-purple-400 transition"><i class="fa-brands fa-github text-lg"></i> GitHub Repository</a>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- JavaScript Interactif -->
+    <script>
+        const faitsBizarres = [
+            "Il pleut des diamants sur Jupiter et Saturne.",
+            "Le temps passe légèrement plus vite pour votre tête que pour vos pieds à cause de la gravité.",
+            "Il y a plus d'arbres sur Terre que d'étoiles dans notre galaxie (environ 3 billions contre 400 milliards).",
+            "Les flamants roses ne naissent pas roses, ils le deviennent en mangeant des crevettes riches en caroténoïdes.",
+            "Une journée sur Vénus dure plus longtemps qu'une année sur Vénus.",
+            "L'ADN humain partage 50% de ses gènes avec celui d'une banane.",
+            "Le son voyage environ 4 fois plus vite dans l'eau que dans l'air."
+        ];
+
+        function genererFait() {
+            const randomIndex = Math.floor(Math.random() * faitsBizarres.length);
+            const element = document.getElementById('fait-bizarre');
+            element.style.opacity = 0;
+            setTimeout(() => {
+                element.textContent = `"${faitsBizarres[randomIndex]}"`;
+                element.style.opacity = 1;
+            }, 200);
+        }
+
+        function declencherPhenomene() {
+            document.body.classList.toggle('invert');
+            setTimeout(() => {
+                document.body.classList.toggle('invert');
+            }, 500);
+            alert("🌀 Alerte paranormal : Une distorsion temporelle mineure vient d'être détectée sur la page !");
+        }
+    </script>
 </body>
 </html>
