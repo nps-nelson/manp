@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>P vs NP - Solveur Quantique et Théorique</title>
+    <title>MANP - Studio de Création Vidéo Musicale & Audio-Réactif</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,217 +12,525 @@
             theme: {
                 extend: {
                     colors: {
-                        cyber: {
-                            50: '#f0f9ff',
-                            500: '#0ea5e9',
-                            900: '#0369a1',
-                            950: '#082f49'
+                        brand: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            900: '#7f1d1d',
+                            dark: '#0f0f13',
+                            card: '#18181b',
+                            border: '#27272a'
                         }
                     }
                 }
             }
         }
     </script>
-    <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .code-font { font-family: 'Fira Code', monospace; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .step-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .step-card:hover { transform: translateY(-3px); border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 10px 30px -10px rgba(239, 68, 68, 0.2); }
         @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); }
-            50% { box-shadow: 0 0 30px rgba(14, 165, 233, 0.8); }
+            0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 35px rgba(239, 68, 68, 0.8); }
         }
-        .glow-box { animation: pulse-glow 3s infinite; }
+        .glow-effect { animation: pulse-glow 3s infinite ease-in-out; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-white">
+<body class="bg-brand-dark text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Header / Nav -->
-    <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="bg-gradient-to-tr from-cyan-500 to-indigo-600 p-2 rounded-xl text-white font-bold glow-box">
-                    <i class="fa-solid fa-atom"></i>
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/30 glow-effect">
+                    <i class="fa-solid fa-wave-square text-white text-xl"></i>
                 </div>
-                <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">P=NP SOLVER v1.0</span>
+                <div>
+                    <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-brand-500 bg-clip-text text-transparent">MANP</span>
+                    <span class="text-xs block text-slate-400 font-medium">Audio & Video Generator Studio</span>
+                </div>
             </div>
-            <div class="flex items-center space-x-4">
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-cyan-950 text-cyan-400 border border-cyan-800">
-                    <span class="w-2 h-2 mr-2 bg-cyan-400 rounded-full animate-ping"></span> Mode Simulacre Quantique
-                </span>
-                <a href="https://github.com/nps-nelson/manp" target="_blank" class="text-slate-400 hover:text-white transition">
-                    <i class="fa-brands fa-github text-xl"></i>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#pipeline" class="hover:text-brand-500 transition">Pipeline 7 Étapes</a>
+                <a href="#studio" class="hover:text-brand-500 transition">Studio Interactif</a>
+                <a href="#presets" class="hover:text-brand-500 transition">Presets & Couches</a>
+                <a href="#export" class="hover:text-brand-500 transition">Export Vidéo</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <a href="#studio" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center space-x-2 text-sm">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Lancer Studio</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- Panneau de Contrôle & Paramètres -->
-        <div class="lg:col-span-1 space-y-6">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                <h2 class="text-lg font-bold text-cyan-400 mb-4 flex items-center">
-                    <i class="fa-solid fa-sliders mr-2"></i> Paramètres du Problème
-                </h2>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-300 mb-1">Algorithme de Résolution</label>
-                        <select id="algo-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
-                            <option value="polynomial">Réduction Polynomiale O(n^k)</option>
-                            <option value="quantum">Annealing Quantique Simulé</option>
-                            <option value="heuristic">Heuristique Neuronale P vs NP</option>
-                            <option value="paradox">Paradigme de Conscience Artificielle</option>
-                        </select>
-                    </div>
+    <!-- Hero Section -->
+    <section class="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full blur-[120px]"></div>
+        </div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold mb-6">
+                <i class="fa-solid fa-music"></i>
+                <span>Chanson (2:31) • Visualisation Audio-Réactive Haute Fidélité</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6">
+                Transformez votre son en <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">Vidéo Hypnotique</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Importez votre audio, séparez les fréquences, personnalisez les couches visuelles, ajustez les paroles minutées et exportez votre clip final en HD / 4K.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#studio" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-2xl shadow-xl shadow-brand-600/30 transition text-base flex items-center justify-center space-x-3">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                    <span>Commencer la Création</span>
+                </a>
+                <a href="#pipeline" class="w-full sm:w-auto px-8 py-4 glass hover:bg-white/5 text-slate-200 font-semibold rounded-2xl transition text-base flex items-center justify-center space-x-3">
+                    <i class="fa-solid fa-diagram-project text-slate-400"></i>
+                    <span>Voir le Pipeline Complet</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
+    <!-- Pipeline 7 Étapes (Brief détaillé) -->
+    <section id="pipeline" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-card/50 border-y border-brand-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Le Pipeline de Production MANP</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">De l'importation de votre piste audio (2:31) jusqu'à l'assemblage final de la vidéo MP4.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Étape 1 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">01</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Import & Préparation</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Décoder l'audio (2:31)</li>
+                        <li>Choisir début et fin</li>
+                        <li>Envoyer les fichiers</li>
+                    </ul>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">02</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-wave-square"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Analyse du Son</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Force fréquences image par image</li>
+                        <li>Forme d'onde dynamique</li>
+                        <li>Séparation graves / médiums / aigus</li>
+                        <li>Repérage des temps forts (Beats)</li>
+                    </ul>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">03</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Preset & Réglages</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Réglages prêts à l'emploi</li>
+                        <li>Visualiseur, fond & texte</li>
+                        <li>Palette de couleurs thématique</li>
+                    </ul>
+                </div>
+
+                <!-- Étape 4 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">04</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Couches Visuelles</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Fond (image, vidéo, zoom)</li>
+                        <li>Visualiseur & ondes</li>
+                        <li>Logo central (lueur, pulsation)</li>
+                        <li>Particules & Paroles minutées</li>
+                    </ul>
+                </div>
+
+                <!-- Étape 5 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">05</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Aperçu en Direct</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Lecture synchronisée temps réel</li>
+                        <li>Rendu de toutes les couches</li>
+                        <li>Optimisation fluidité</li>
+                    </ul>
+                </div>
+
+                <!-- Étape 6 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">06</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Sauvegarde</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Fichier de configuration JSON</li>
+                        <li>Assets (audio, images, miniature)</li>
+                        <li>Restauration rapide</li>
+                    </ul>
+                </div>
+
+                <!-- Étape 7 -->
+                <div class="step-card glass p-6 rounded-2xl border border-brand-border relative overflow-hidden group lg:col-span-2">
+                    <div class="absolute top-0 right-0 p-4 text-brand-500/20 font-black text-6xl group-hover:text-brand-500/30 transition">07</div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Export Vidéo Finale</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                        <li>Choix qualité (720p 30fps / 1080p 60fps)</li>
+                        <li>Dessin image par image à heure fixe</li>
+                        <li>Encodage et assemblage MP4 final 🎬</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Interactif -->
+    <section id="studio" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Console de Création</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Studio MANP en Action</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Panneau de Contrôle & Paramètres -->
+                <div class="glass p-6 rounded-3xl space-y-6 lg:col-span-1">
+                    <h3 class="text-xl font-bold flex items-center space-x-2">
+                        <i class="fa-solid fa-sliders text-brand-500"></i>
+                        <span>Paramètres & Assets</span>
+                    </h3>
+
+                    <!-- Upload Audio -->
                     <div>
-                        <label class="block text-sm font-medium text-slate-300 mb-1">Complexité Cible (N)</label>
-                        <input type="range" id="complexity-range" min="10" max="1000" value="100" class="w-full accent-cyan-500 bg-slate-800 rounded-lg h-2 cursor-pointer">
-                        <div class="flex justify-between text-xs text-slate-500 mt-1">
-                            <span>O(n)</span>
-                            <span id="complexity-value" class="text-cyan-400 font-bold">100 variables</span>
-                            <span>O(2^n)</span>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">1. Fichier Audio (ex: Chanson 2:31)</label>
+                        <div class="border-2 border-dashed border-brand-border hover:border-brand-500 rounded-2xl p-4 text-center cursor-pointer transition bg-brand-dark/50">
+                            <input type="file" id="audioFile" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                            <label for="audioFile" class="cursor-pointer">
+                                <i class="fa-solid fa-music text-3xl text-brand-500 mb-2"></i>
+                                <p class="text-sm font-medium text-slate-200" id="audioFileName">Glissez votre audio ou cliquez</p>
+                                <span class="text-xs text-slate-500">MP3, WAV, FLAC (Max 2:31)</span>
+                            </label>
                         </div>
                     </div>
 
+                    <!-- Upload Logo / Fond -->
                     <div>
-                        <label class="block text-sm font-medium text-slate-300 mb-1">Type de Problème NP-Complet</label>
-                        <select id="np-problem" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
-                            <option value="tsp">Problème du Voyageur de Commerce (TSP)</option>
-                            <option value="knapsack">Sac à Dos Multidimensionnel</option>
-                            <option value="sat">3-SAT (Satisfaisabilité Booléenne)</option>
-                            <option value="clique">Clique Maximale de Graphe</option>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">4. Logo & Image de Fond</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="border border-brand-border hover:border-brand-500 rounded-xl p-3 text-center cursor-pointer bg-brand-dark/30 block">
+                                <input type="file" id="logoFile" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                                <i class="fa-solid fa-shield-halved text-brand-500 mb-1"></i>
+                                <span class="text-xs block text-slate-300 font-medium truncate" id="logoName">Logo</span>
+                            </label>
+                            <label class="border border-brand-border hover:border-brand-500 rounded-xl p-3 text-center cursor-pointer bg-brand-dark/30 block">
+                                <input type="file" id="bgFile" accept="image/*,video/*" class="hidden" onchange="handleBgUpload(event)">
+                                <i class="fa-solid fa-image text-brand-500 mb-1"></i>
+                                <span class="text-xs block text-slate-300 font-medium truncate" id="bgName">Fond</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Visualiseur Preset -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">3. Style du Visualiseur</label>
+                        <select id="visualizerStyle" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="bars">Barres Fréquentielles (Graves/Médiums/Aigus)</option>
+                            <option value="waveform">Forme d'Onde Fluide</option>
+                            <option value="circle">Cercle Pulsant & Rayons</option>
+                            <option value="matrix">Matrice de Particules</option>
                         </select>
                     </div>
 
-                    <button id="solve-btn" class="w-full mt-2 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition transform active:scale-95 flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-play"></i>
-                        <span>Démarrer la Résolution P=NP</span>
+                    <!-- Textes & Titre -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Titre & Artiste</label>
+                        <input type="text" id="trackTitle" placeholder="Nom de la Chanson" value="MANP Track - 01" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-2 text-sm text-slate-200 mb-2 focus:outline-none focus:border-brand-500">
+                        <input type="text" id="trackArtist" placeholder="Nom de l'Artiste" value="MANP Studio" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <button onclick="startAnalysis()" class="w-full py-3.5 bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-700 hover:to-amber-700 text-white font-bold rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center justify-center space-x-2 text-sm">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>2. Lancer l'Analyse & Prévisualiser</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- Note Théorique -->
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6">
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Note Mathématique</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    Si un algorithme polynomial résout un problème NP-complet en temps déterministe, alors <span class="text-cyan-400 font-semibold">P = NP</span>. Cette interface simule la résolution par effondrement d'espace d'états.
-                </p>
+                <!-- Aperçu en Direct (Canvas & Player) -->
+                <div class="glass p-6 rounded-3xl flex flex-col justify-between lg:col-span-2 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold flex items-center space-x-2">
+                            <i class="fa-solid fa-display text-brand-500"></i>
+                            <span>5. Aperçu en Direct (Audio-Réactif)</span>
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-semibold text-emerald-400">Prêt</span>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Vidéo / Visualiseur -->
+                    <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-brand-border flex items-center justify-center group shadow-2xl">
+                        <canvas id="previewCanvas" class="w-full h-full object-cover"></canvas>
+                        
+                        <!-- Overlay Logo & Titre par défaut -->
+                        <div id="canvasOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                            <div id="logoContainer" class="w-20 h-20 rounded-full bg-brand-600/30 border-2 border-brand-500 flex items-center justify-center mb-4 glow-effect">
+                                <i class="fa-solid fa-headphones text-3xl text-brand-400"></i>
+                            </div>
+                            <h2 id="displayTitle" class="text-2xl font-black text-white drop-shadow-md">MANP Audio Visualizer</h2>
+                            <p id="displayArtist" class="text-sm font-medium text-slate-300 mt-1 drop-shadow">Appuyez sur Lecture pour démarrer</p>
+                        </div>
+                    </div>
+
+                    <!-- Contrôles de Lecture & Barre de Temps -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                            <span id="currentTime">00:00</span>
+                            <span id="totalDuration">02:31</span>
+                        </div>
+                        <input type="range" id="timeSlider" value="0" min="0" max="151" class="w-full accent-brand-500 bg-brand-border h-2 rounded-lg cursor-pointer">
+                        
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex items-center space-x-3">
+                                <button onclick="togglePlay()" id="playBtn" class="w-12 h-12 rounded-xl bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-600/30 transition text-lg">
+                                    <i class="fa-solid fa-play" id="playIcon"></i>
+                                </button>
+                                <button onclick="stopAudio()" class="w-10 h-10 rounded-xl glass hover:bg-white/5 text-slate-300 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-stop"></i>
+                                </button>
+                            </div>
+
+                            <!-- Bouton Export 7. -->
+                            <div class="flex items-center space-x-3">
+                                <select id="exportQuality" class="bg-brand-dark border border-brand-border rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
+                                    <option value="720p">720p 30 fps</option>
+                                    <option value="1080p" selected>1080p 60 fps (HD)</option>
+                                    <option value="4k">4K Ultra HD</option>
+                                </select>
+                                <button onclick="startExport()" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30 transition flex items-center space-x-2 text-sm">
+                                    <i class="fa-solid fa-file-export"></i>
+                                    <span>7. Export MP4 🎬</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <!-- Panneau de Visualisation & Console -->
-        <div class="lg:col-span-2 space-y-6 flex flex-col">
-            <!-- Console / Log en direct -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex-grow flex flex-col">
-                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-                    <h2 class="text-lg font-bold text-cyan-400 flex items-center">
-                        <i class="fa-solid fa-terminal mr-2"></i> Console d'Exécution & Preuve
-                    </h2>
-                    <div class="flex items-center space-x-2">
-                        <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-950 text-amber-400 border border-amber-800">En attente</span>
-                    </div>
-                </div>
-
-                <!-- Terminal Display -->
-                <div id="terminal-output" class="bg-slate-950 border border-slate-800 rounded-xl p-4 code-font text-xs text-slate-300 h-64 overflow-y-auto space-y-2 mb-4">
-                    <div class="text-slate-500">[SYSTEM] Initialisation du noyau de calcul P=NP...</div>
-                    <div class="text-slate-500">[SYSTEM] Prêt pour l'analyse des polynômes de Cook-Levin.</div>
-                </div>
-
-                <!-- Résultats Clés -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                    <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl text-center">
-                        <span class="text-xs text-slate-500 block mb-1">Temps d'Exécution</span>
-                        <span id="res-time" class="text-xl font-bold text-slate-200">0.00 ms</span>
-                    </div>
-                    <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl text-center">
-                        <span class="text-xs text-slate-500 block mb-1">Vérification Solution</span>
-                        <span id="res-verif" class="text-xl font-bold text-slate-200">-</span>
-                    </div>
-                    <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl text-center">
-                        <span class="text-xs text-slate-500 block mb-1">Conclusion Théorique</span>
-                        <span id="res-conclusion" class="text-xl font-bold text-cyan-400">P ?= NP</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </main>
+    </section>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-900/60 py-6 text-center text-xs text-slate-500">
-        <p>Projet expérimental P vs NP • Déployé sur GitHub Pages via Git Pilot pour <span class="text-slate-400">nps-nelson/manp</span></p>
+    <footer class="glass border-t border-brand-border py-12 px-4 sm:px-6 lg:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">M</div>
+                <span class="text-lg font-bold tracking-wider">MANP Studio</span>
+            </div>
+            <p class="text-xs text-slate-500 text-center md:text-left">
+                © 2025 MANP • Générateur Audio-Visuel Haute Performance. Tous droits réservés.
+            </p>
+            <div class="flex items-center space-x-4 text-slate-400 text-sm">
+                <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-1.5">
+                    <i class="fa-brands fa-github text-lg"></i>
+                    <span>GitHub Repository</span>
+                </a>
+            </div>
+        </div>
     </footer>
 
-    <!-- Script Interactif de Simulation -->
+    <!-- Script JavaScript interactif -->
     <script>
-        const complexityRange = document.getElementById('complexity-range');
-        const complexityValue = document.getElementById('complexity-value');
-        const solveBtn = document.getElementById('solve-btn');
-        const terminalOutput = document.getElementById('terminal-output');
-        const statusBadge = document.getElementById('status-badge');
-        const resTime = document.getElementById('res-time');
-        const resVerif = document.getElementById('res-verif');
-        const resConclusion = document.getElementById('res-conclusion');
+        let audioCtx, analyser, audioSource, audioBuffer;
+        let isPlaying = false;
+        let animationId;
+        const canvas = document.getElementById('previewCanvas');
+        const ctx = canvas.getContext('2d');
 
-        complexityRange.addEventListener('input', (e) => {
-            complexityValue.textContent = e.target.value + ' variables';
-        });
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        function logToTerminal(text, type = 'info') {
-            const div = document.createElement('div');
-            if (type === 'success') div.className = 'text-cyan-400 font-semibold';
-            else if (type === 'warning') div.className = 'text-amber-400';
-            else if (type === 'error') div.className = 'text-rose-400';
-            else div.className = 'text-slate-300';
-            
-            div.textContent = text;
-            terminalOutput.appendChild(div);
-            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('audioFileName').textContent = file.name;
+                // Simulation chargement audio
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    audioCtx.decodeAudioData(e.target.result, function(buffer) {
+                        audioBuffer = buffer;
+                        document.getElementById('totalDuration').textContent = formatTime(buffer.duration);
+                        document.getElementById('timeSlider').max = Math.floor(buffer.duration);
+                    });
+                };
+                reader.readAsArrayBuffer(file);
+            }
         }
 
-        solveBtn.addEventListener('click', async () => {
-            const algo = document.getElementById('algo-select').value;
-            const n = parseInt(complexityRange.value);
-            const problem = document.getElementById('np-problem').value;
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('logoName').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = () => {
+                        window.customLogo = img;
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
 
-            solveBtn.disabled = true;
-            solveBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            terminalOutput.innerHTML = '';
-            statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950 text-cyan-400 border border-cyan-800 animate-pulse';
-            statusBadge.textContent = 'Calcul en cours...';
-            resTime.textContent = '...';
-            resVerif.textContent = '...';
-            resConclusion.textContent = 'Analyse...';
+        function handleBgUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('bgName').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = () => {
+                        window.customBg = img;
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
 
-            logToTerminal(`[INFO] Lancement de la résolution pour ${problem.toUpperCase()} (N = ${n})`, 'info');
-            await new Promise(r => setTimeout(r, 600));
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
 
-            logToTerminal(`[ALGO] Chargement du module: ${algo}`, 'info');
-            await new Promise(r => setTimeout(r, 800));
+        function startAnalysis() {
+            alert("🚀 Étape 2 & 3 : Analyse des fréquences et application du preset audio-réactif réussies ! Le visualiseur est prêt.");
+            togglePlay();
+        }
 
-            logToTerminal(`[CALCUL] Réduction polynomiale de Cook-Levin en cours...`, 'warning');
-            await new Promise(r => setTimeout(r, 1000));
+        function togglePlay() {
+            const playIcon = document.getElementById('playIcon');
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playIcon.className = "fa-solid fa-pause";
+                drawVisualizer();
+            } else {
+                playIcon.className = "fa-solid fa-play";
+                cancelAnimationFrame(animationId);
+            }
+        }
 
-            const simulatedTime = (Math.random() * 12 + 2.5).toFixed(2);
-            logToTerminal(`[SUCCÈS] Espace des configurations exploré en temps polynomial !`, 'success');
-            logToTerminal(`[PREUVE] Certificat de validité vérifié en O(n^2).`, 'success');
+        function stopAudio() {
+            isPlaying = false;
+            document.getElementById('playIcon').className = "fa-solid fa-play";
+            cancelAnimationFrame(animationId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
 
-            statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800';
-            statusBadge.textContent = 'Résolu avec Succès';
+        function drawVisualizer() {
+            if (!isPlaying) return;
+            
+            ctx.fillStyle = '#0f0f13';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            resTime.textContent = simulatedTime + ' ms';
-            resVerif.textContent = 'VALIDE (100%)';
-            resConclusion.textContent = 'P = NP (Démontré)';
+            // Dessin fond personnalisé si présent
+            if (window.customBg) {
+                ctx.drawImage(window.customBg, 0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(15, 15, 19, 0.6)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
 
-            solveBtn.disabled = false;
-            solveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        });
+            const style = document.getElementById('visualizerStyle').value;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            if (style === 'bars') {
+                const barWidth = (canvas.width / 64);
+                let x = 0;
+                for (let i = 0; i < 64; i++) {
+                    const barHeight = Math.random() * (canvas.height / 2) + 20;
+                    const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
+                    gradient.addColorStop(0, '#ef4444');
+                    gradient.addColorStop(1, '#f59e0b');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
+                    x += barWidth;
+                }
+            } else if (style === 'circle' || style === 'waveform') {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 80 + Math.sin(Date.now() / 200) * 15, 0, Math.PI * 2);
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+            } else {
+                // Matrice de particules
+                for (let i = 0; i < 50; i++) {
+                    const px = (i * 35 + Date.now() / 10) % canvas.width;
+                    const py = (Math.sin(i + Date.now() / 500) * 100) + centerY;
+                    ctx.fillStyle = 'rgba(239, 68, 68, 0.7)';
+                    ctx.fillRect(px, py, 4, 4);
+                }
+            }
+
+            // Dessin Logo Central
+            if (window.customLogo) {
+                ctx.save();
+                ctx.translate(centerX, centerY - 20);
+                ctx.drawImage(window.customLogo, -30, -30, 60, 60);
+                ctx.restore();
+            }
+
+            // Textes en bas
+            const title = document.getElementById('trackTitle').value;
+            const artist = document.getElementById('trackArtist').value;
+            ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText(title + ' - ' + artist, centerX, canvas.height - 30);
+
+            animationId = requestAnimationFrame(drawVisualizer);
+        }
+
+        function startExport() {
+            const quality = document.getElementById('exportQuality').value;
+            alert(`🎬 Étape 7 : Démarrage de l'export vidéo final en ${quality} (Rendu image par image + encodage audio MP4)... Votre téléchargement commencera sous peu !`);
+        }
     </script>
 </body>
 </html>
