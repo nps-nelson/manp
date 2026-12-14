@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InspiFlow - Générateur & Hub d'Idées Créatives</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- En-tête -->
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>InspiFlow</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#generator">Générateur</a>
+                <a href="#categories">Catégories</a>
+                <a href="#submit">Proposer</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge"><i class="fa-solid fa-sparkles"></i> Libérez votre créativité</span>
+            <h1>Trouvez l'étincelle pour votre prochain projet</h1>
+            <p>Plus de panne d'inspiration. Générez instantanément des concepts originaux, explorez des défis artistiques et stimulez votre imagination.</p>
+            <a href="#generator" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Générer une idée</a>
+        </div>
+    </section>
+
+    <!-- Générateur d'idées interactif -->
+    <section id="generator" class="generator-section">
+        <div class="container">
+            <h2>Générateur Aléatoire</h2>
+            <p class="subtitle">Cliquez pour obtenir un défi créatif instantané</p>
+            
+            <div class="card-generator">
+                <div class="idea-display" id="ideaDisplay">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p id="ideaText">Sélectionnez une catégorie et cliquez sur le bouton magique ci-dessous pour lancer l'inspiration !</p>
+                </div>
+                
+                <div class="generator-controls">
+                    <select id="categorySelect">
+                        <option value="all">🌟 Toutes les catégories</option>
+                        <option value="design">🎨 Design & Art</option>
+                        <option value="tech">💻 Code & Tech</option>
+                        <option value="writing">✍️ Écriture & Storytelling</option>
+                        <option value="business">🚀 Business & Projets</option>
+                    </select>
+                    <button class="btn btn-accent" id="generateBtn">
+                        <i class="fa-solid fa-shuffle"></i> Nouvelle Idée
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grille des Catégories -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2>Explorez par Domaine</h2>
+            <div class="grid">
+                <div class="category-card">
+                    <div class="icon-box bg-pink"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Design & Art</h3>
+                    <p>UI/UX, illustrations, identité visuelle et concepts artistiques novateurs.</p>
+                </div>
+                <div class="category-card">
+                    <div class="icon-box bg-blue"><i class="fa-solid fa-code"></i></div>
+                    <h3>Code & Tech</h3>
+                    <p>Applications web, scripts utilitaires, jeux indé et défis de code originaux.</p>
+                </div>
+                <div class="category-card">
+                    <div class="icon-box bg-purple"><i class="fa-solid fa-feather"></i></div>
+                    <h3>Écriture</h3>
+                    <p>Prompts de romans, scénarios de courts métrages et concepts de blogs.</p>
+                </div>
+                <div class="category-card">
+                    <div class="icon-box bg-green"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Business</h3>
+                    <p>Idées de micro-startups, fonctionnalités SaaS et stratégies innovantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Soumission -->
+    <section id="submit" class="submit-section">
+        <div class="container submit-container">
+            <h2>Partagez votre idée</h2>
+            <p>Vous avez une étincelle créative à soumettre à la communauté ? Ajoutez-la ici.</p>
+            <form id="ideaForm" onsubmit="event.preventDefault(); alert('Merci ! Votre idée a bien été enregistrée.');">
+                <input type="text" placeholder="Titre de votre idée..." required>
+                <select required>
+                    <option value="">Sélectionner la catégorie</option>
+                    <option value="design">Design & Art</option>
+                    <option value="tech">Code & Tech</option>
+                    <option value="writing">Écriture</option>
+                    <option value="business">Business</option>
+                </select>
+                <textarea placeholder="Décrivez votre idée en quelques mots..." rows="4" required></textarea>
+                <button type="submit" class="btn btn-primary">Soumettre l'idée</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 InspiFlow - Générateur d'Idées Créatives. Propulsé par GitHub Pages.</p>
+            <div class="socials">
+                <a href="https://github.com/nps-nelson/manp" target="_blank"><i class="fa-brands fa-github"></i> Dépôt GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
