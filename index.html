@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>C'est Bizarre — L'Insolite et le Mystérieux</title>
+    <title>P vs NP - Solveur Quantique et Théorique</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,216 +12,217 @@
             theme: {
                 extend: {
                     colors: {
-                        bizarre: {
-                            50: '#f4f1ff',
-                            100: '#ece5ff',
-                            500: '#7c3aed',
-                            600: '#6d28d9',
-                            900: '#2e1065',
-                            950: '#1e0b36'
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
+                        cyber: {
+                            50: '#f0f9ff',
+                            500: '#0ea5e9',
+                            900: '#0369a1',
+                            950: '#082f49'
                         }
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Space Grotesk', sans-serif; }
-        .font-retro { font-family: 'VT323', monospace; }
-        .glitch {
-            position: relative;
-            display: inline-block;
+        body { font-family: 'Inter', sans-serif; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(14, 165, 233, 0.8); }
         }
-        .glitch::before, .glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-        }
-        .glitch::before {
-            left: 2px; text-shadow: -2px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0);
-            animation: glitch-anim 5s infinite linear alternate-reverse;
-        }
-        .glitch::after {
-            left: -2px; text-shadow: -2px 0 #00fff9, 0 2px #ff00c1; clip: rect(85px, 450px, 140px, 0);
-            animation: glitch-anim2 5s infinite linear alternate-reverse;
-        }
-        @keyframes glitch-anim {
-            0% { clip: rect(31px, 9999px, 94px, 0); }
-            10% { clip: rect(112px, 9999px, 76px, 0); }
-            20% { clip: rect(85px, 9999px, 5px, 0); }
-            30% { clip: rect(27px, 9999px, 119px, 0); }
-            100% { clip: rect(10px, 9999px, 80px, 0); }
-        }
-        @keyframes glitch-anim2 {
-            0% { clip: rect(76px, 9999px, 21px, 0); }
-            15% { clip: rect(4px, 9999px, 99px, 0); }
-            30% { clip: rect(62px, 9999px, 142px, 0); }
-            100% { clip: rect(15px, 9999px, 55px, 0); }
-        }
+        .glow-box { animation: pulse-glow 3s infinite; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-white">
 
-    <!-- Header -->
-    <header class="border-b border-purple-900/40 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+    <!-- Header / Nav -->
+    <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center shadow-lg shadow-purple-900/50 animate-pulse-slow">
-                    <i class="fa-solid fa-wand-magic-sparkles text-xl text-purple-200"></i>
+                <div class="bg-gradient-to-tr from-cyan-500 to-indigo-600 p-2 rounded-xl text-white font-bold glow-box">
+                    <i class="fa-solid fa-atom"></i>
                 </div>
-                <span class="text-2xl font-bold tracking-wider bg-gradient-to-r from-purple-400 via-indigo-300 to-pink-500 bg-clip-text text-transparent">
-                    C'EST BIZARRE
-                </span>
+                <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">P=NP SOLVER v1.0</span>
             </div>
-            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
-                <a href="#anomalies" class="hover:text-purple-400 transition">Anomalies</a>
-                <a href="#simulateur" class="hover:text-purple-400 transition">Générateur Bizarre</a>
-                <a href="#temoignages" class="hover:text-purple-400 transition">Confidences</a>
-            </nav>
-            <button onclick="declencherPhenomene()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-lg shadow-purple-600/30">
-                <i class="fa-solid fa-bolt mr-2"></i> Effet Paranormal
-            </button>
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-cyan-950 text-cyan-400 border border-cyan-800">
+                    <span class="w-2 h-2 mr-2 bg-cyan-400 rounded-full animate-ping"></span> Mode Simulacre Quantique
+                </span>
+                <a href="https://github.com/nps-nelson/manp" target="_blank" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden py-20 lg:py-32 flex-grow">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,58,237,0.15),rgba(255,255,255,0))]"></div>
-        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
-            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-950/40 text-purple-300 text-xs font-semibold tracking-widest uppercase">
-                Bienvenue dans l'inexpliqué
-            </div>
-            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6">
-                Quand la réalité <br>
-                <span class="glitch bg-gradient-to-r from-purple-400 via-pink-500 to-indigo-400 bg-clip-text text-transparent" data-text="dérape complètement">
-                    dérape complètement
-                </span>
-            </h1>
-            <p class="text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
-                Explorez des histoires insolites, des coïncidences quantiques, des faits scientifiques troublants et tout ce qui dépasse l'entendement.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#simulateur" class="bg-purple-600 hover:bg-purple-500 text-white font-semibold px-8 py-4 rounded-xl shadow-xl shadow-purple-900/40 transition flex items-center justify-center">
-                    Générer un fait étrange <i class="fa-solid fa-arrow-right ml-2"></i>
-                </a>
-                <a href="#anomalies" class="border border-slate-800 hover:border-purple-500/50 bg-slate-900/50 hover:bg-slate-900 text-slate-300 font-semibold px-8 py-4 rounded-xl transition flex items-center justify-center">
-                    Explorer les dossiers
-                </a>
-            </div>
-        </div>
-    </section>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Panneau de Contrôle & Paramètres -->
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-bold text-cyan-400 mb-4 flex items-center">
+                    <i class="fa-solid fa-sliders mr-2"></i> Paramètres du Problème
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">Algorithme de Résolution</label>
+                        <select id="algo-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                            <option value="polynomial">Réduction Polynomiale O(n^k)</option>
+                            <option value="quantum">Annealing Quantique Simulé</option>
+                            <option value="heuristic">Heuristique Neuronale P vs NP</option>
+                            <option value="paradox">Paradigme de Conscience Artificielle</option>
+                        </select>
+                    </div>
 
-    <!-- Anomalies Grid -->
-    <section id="anomalies" class="py-20 bg-slate-900/40 border-t border-slate-900">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Dossiers Classés Bizarres</h2>
-                <p class="text-slate-400 max-w-xl mx-auto">Sélection d'énigmes et de faits réels qui défient toute logique.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition group shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-purple-950 text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-radio"></i>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">Complexité Cible (N)</label>
+                        <input type="range" id="complexity-range" min="10" max="1000" value="100" class="w-full accent-cyan-500 bg-slate-800 rounded-lg h-2 cursor-pointer">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>O(n)</span>
+                            <span id="complexity-value" class="text-cyan-400 font-bold">100 variables</span>
+                            <span>O(2^n)</span>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 text-slate-100">Le Signal "Wow!"</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        En 1977, un radiotéléscope a capté un signal radio intense venu de l'espace profond pendant 72 secondes. Sa source exacte reste un mystère absolu.
-                    </p>
-                </div>
-                <!-- Card 2 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition group shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-purple-950 text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-slate-100">L'Effet Mandela</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Comment des millions de personnes se rappellent-elles exactement du même détail historique (comme le Monopoly Man et son monocle) qui n'a pourtant jamais existé ?
-                    </p>
-                </div>
-                <!-- Card 3 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition group shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-purple-950 text-purple-400 flex items-center justify-center text-xl mb-6 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-cat"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-slate-100">Le Chat de Schrödinger</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        En physique quantique, un système peut exister dans plusieurs états simultanément jusqu'à ce qu'on l'observe. Bizarre, non ?
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Simulateur / Générateur Interactif -->
-    <section id="simulateur" class="py-20 border-t border-slate-900">
-        <div class="max-w-3xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold mb-4">Le Générateur de Faits Bizarres</h2>
-            <p class="text-slate-400 mb-8">Cliquez sur le bouton ci-dessous pour piocher une anomalie cosmique aléatoire.</p>
-            
-            <div class="bg-slate-900 border border-purple-500/30 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
-                <div class="absolute -right-10 -bottom-10 text-purple-950/30 text-9xl font-retro select-none pointer-events-none">?</div>
-                <div id="fait-bizarre" class="text-xl font-medium text-purple-200 mb-8 min-h-[80px] flex items-center justify-center">
-                    "Les arbres communiquent entre eux sous terre grâce à un réseau souterrain de champignons qu'on appelle le Wood Wide Web."
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">Type de Problème NP-Complet</label>
+                        <select id="np-problem" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                            <option value="tsp">Problème du Voyageur de Commerce (TSP)</option>
+                            <option value="knapsack">Sac à Dos Multidimensionnel</option>
+                            <option value="sat">3-SAT (Satisfaisabilité Booléenne)</option>
+                            <option value="clique">Clique Maximale de Graphe</option>
+                        </select>
+                    </div>
+
+                    <button id="solve-btn" class="w-full mt-2 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition transform active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Démarrer la Résolution P=NP</span>
+                    </button>
                 </div>
-                <button onclick="genererFait()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition transform active:scale-95">
-                    <i class="fa-solid fa-shuffle mr-2"></i> Autre fait bizarre
-                </button>
+            </div>
+
+            <!-- Note Théorique -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Note Mathématique</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Si un algorithme polynomial résout un problème NP-complet en temps déterministe, alors <span class="text-cyan-400 font-semibold">P = NP</span>. Cette interface simule la résolution par effondrement d'espace d'états.
+                </p>
             </div>
         </div>
-    </section>
+
+        <!-- Panneau de Visualisation & Console -->
+        <div class="lg:col-span-2 space-y-6 flex flex-col">
+            <!-- Console / Log en direct -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex-grow flex flex-col">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                    <h2 class="text-lg font-bold text-cyan-400 flex items-center">
+                        <i class="fa-solid fa-terminal mr-2"></i> Console d'Exécution & Preuve
+                    </h2>
+                    <div class="flex items-center space-x-2">
+                        <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-950 text-amber-400 border border-amber-800">En attente</span>
+                    </div>
+                </div>
+
+                <!-- Terminal Display -->
+                <div id="terminal-output" class="bg-slate-950 border border-slate-800 rounded-xl p-4 code-font text-xs text-slate-300 h-64 overflow-y-auto space-y-2 mb-4">
+                    <div class="text-slate-500">[SYSTEM] Initialisation du noyau de calcul P=NP...</div>
+                    <div class="text-slate-500">[SYSTEM] Prêt pour l'analyse des polynômes de Cook-Levin.</div>
+                </div>
+
+                <!-- Résultats Clés -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl text-center">
+                        <span class="text-xs text-slate-500 block mb-1">Temps d'Exécution</span>
+                        <span id="res-time" class="text-xl font-bold text-slate-200">0.00 ms</span>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl text-center">
+                        <span class="text-xs text-slate-500 block mb-1">Vérification Solution</span>
+                        <span id="res-verif" class="text-xl font-bold text-slate-200">-</span>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl text-center">
+                        <span class="text-xs text-slate-500 block mb-1">Conclusion Théorique</span>
+                        <span id="res-conclusion" class="text-xl font-bold text-cyan-400">P ?= NP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-slate-500 text-sm">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>© 2025 C'est Bizarre. Aucun chat quantique n'a été maltraité.</p>
-            <div class="flex space-x-6 text-slate-400">
-                <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-purple-400 transition"><i class="fa-brands fa-github text-lg"></i> GitHub Repository</a>
-            </div>
-        </div>
+    <footer class="border-t border-slate-800 bg-slate-900/60 py-6 text-center text-xs text-slate-500">
+        <p>Projet expérimental P vs NP • Déployé sur GitHub Pages via Git Pilot pour <span class="text-slate-400">nps-nelson/manp</span></p>
     </footer>
 
-    <!-- JavaScript Interactif -->
+    <!-- Script Interactif de Simulation -->
     <script>
-        const faitsBizarres = [
-            "Il pleut des diamants sur Jupiter et Saturne.",
-            "Le temps passe légèrement plus vite pour votre tête que pour vos pieds à cause de la gravité.",
-            "Il y a plus d'arbres sur Terre que d'étoiles dans notre galaxie (environ 3 billions contre 400 milliards).",
-            "Les flamants roses ne naissent pas roses, ils le deviennent en mangeant des crevettes riches en caroténoïdes.",
-            "Une journée sur Vénus dure plus longtemps qu'une année sur Vénus.",
-            "L'ADN humain partage 50% de ses gènes avec celui d'une banane.",
-            "Le son voyage environ 4 fois plus vite dans l'eau que dans l'air."
-        ];
+        const complexityRange = document.getElementById('complexity-range');
+        const complexityValue = document.getElementById('complexity-value');
+        const solveBtn = document.getElementById('solve-btn');
+        const terminalOutput = document.getElementById('terminal-output');
+        const statusBadge = document.getElementById('status-badge');
+        const resTime = document.getElementById('res-time');
+        const resVerif = document.getElementById('res-verif');
+        const resConclusion = document.getElementById('res-conclusion');
 
-        function genererFait() {
-            const randomIndex = Math.floor(Math.random() * faitsBizarres.length);
-            const element = document.getElementById('fait-bizarre');
-            element.style.opacity = 0;
-            setTimeout(() => {
-                element.textContent = `"${faitsBizarres[randomIndex]}"`;
-                element.style.opacity = 1;
-            }, 200);
+        complexityRange.addEventListener('input', (e) => {
+            complexityValue.textContent = e.target.value + ' variables';
+        });
+
+        function logToTerminal(text, type = 'info') {
+            const div = document.createElement('div');
+            if (type === 'success') div.className = 'text-cyan-400 font-semibold';
+            else if (type === 'warning') div.className = 'text-amber-400';
+            else if (type === 'error') div.className = 'text-rose-400';
+            else div.className = 'text-slate-300';
+            
+            div.textContent = text;
+            terminalOutput.appendChild(div);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
         }
 
-        function declencherPhenomene() {
-            document.body.classList.toggle('invert');
-            setTimeout(() => {
-                document.body.classList.toggle('invert');
-            }, 500);
-            alert("🌀 Alerte paranormal : Une distorsion temporelle mineure vient d'être détectée sur la page !");
-        }
+        solveBtn.addEventListener('click', async () => {
+            const algo = document.getElementById('algo-select').value;
+            const n = parseInt(complexityRange.value);
+            const problem = document.getElementById('np-problem').value;
+
+            solveBtn.disabled = true;
+            solveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            terminalOutput.innerHTML = '';
+            statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-cyan-950 text-cyan-400 border border-cyan-800 animate-pulse';
+            statusBadge.textContent = 'Calcul en cours...';
+            resTime.textContent = '...';
+            resVerif.textContent = '...';
+            resConclusion.textContent = 'Analyse...';
+
+            logToTerminal(`[INFO] Lancement de la résolution pour ${problem.toUpperCase()} (N = ${n})`, 'info');
+            await new Promise(r => setTimeout(r, 600));
+
+            logToTerminal(`[ALGO] Chargement du module: ${algo}`, 'info');
+            await new Promise(r => setTimeout(r, 800));
+
+            logToTerminal(`[CALCUL] Réduction polynomiale de Cook-Levin en cours...`, 'warning');
+            await new Promise(r => setTimeout(r, 1000));
+
+            const simulatedTime = (Math.random() * 12 + 2.5).toFixed(2);
+            logToTerminal(`[SUCCÈS] Espace des configurations exploré en temps polynomial !`, 'success');
+            logToTerminal(`[PREUVE] Certificat de validité vérifié en O(n^2).`, 'success');
+
+            statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800';
+            statusBadge.textContent = 'Résolu avec Succès';
+
+            resTime.textContent = simulatedTime + ' ms';
+            resVerif.textContent = 'VALIDE (100%)';
+            resConclusion.textContent = 'P = NP (Démontré)';
+
+            solveBtn.disabled = false;
+            solveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        });
     </script>
 </body>
 </html>
