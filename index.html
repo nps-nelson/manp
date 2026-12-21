@@ -33,7 +33,37 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        /* 1. Configuration de l'univers 3D sur le parent global */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            perspective: 1200px; /* Profondeur du point de fuite 3D */
+        }
+
+        /* 2. Le menu configuré comme une porte en 3D sur le bord gauche */
+        .sidebar-menu {
+            transform-origin: left center;                     /* Pose la charnière sur le bord gauche */
+            transform: rotateY(-90deg);                        /* Porte fermée : cachée sur la tranche */
+            visibility: hidden;                                /* Invisible par défaut */
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Mouvement fluide avec amorti */
+        }
+
+        /* 3. Ouverture de la porte au clic */
+        .sidebar-menu.open {
+            transform: rotateY(0deg);                          /* Porte ouverte : bien à plat face à l'écran */
+            visibility: visible;                               /* Devient cliquable */
+        }
+
+        /* 4. Le contenu principal qui recule pour donner de la profondeur 3D */
+        .content {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+        }
+
+        body.menu-open .content {
+            transform: translateX(180px) scale(0.94);          /* Recule et se décale vers la droite */
+            opacity: 0.65;                                     /* S'assombrit légèrement pour donner le focus à la porte */
+        }
+
         .glass { background: rgba(18, 18, 26, 0.92); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); }
         .glass-hover { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
         .glass-hover:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 20px 40px -15px rgba(239, 68, 68, 0.3); }
@@ -47,7 +77,6 @@
         }
         .glow-effect { animation: pulse-glow 3s infinite ease-in-out; }
         .floating { animation: float 4s infinite ease-in-out; }
-        #menuDrawer { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #09090e; }
         ::-webkit-scrollbar-thumb { background: #2a2a3c; border-radius: 3px; }
@@ -56,51 +85,17 @@
 </head>
 <body class="bg-brand-dark text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 glass border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/30 glow-effect shrink-0">
-                    <i class="fa-solid fa-play text-white text-base sm:text-lg"></i>
-                </div>
-                <div class="min-w-0">
-                    <span class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent block truncate">VidTry</span>
-                    <span class="text-[10px] sm:text-xs block text-slate-400 font-semibold tracking-wide truncate">UNIVERSAL VIDEO DOWNLOADER</span>
-                </div>
-            </div>
-            
-            <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-300">
-                <a href="#downloader" class="hover:text-brand-500 transition">Télécharger</a>
-                <a href="#platforms" class="hover:text-brand-500 transition">Plateformes</a>
-                <a href="#features" class="hover:text-brand-500 transition">Fonctionnalités</a>
-                <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-1.5">
-                    <i class="fa-brands fa-github text-base"></i>
-                    <span>GitHub</span>
-                </a>
-            </nav>
-
-            <!-- Bouton Hamburger Animé (3 barres) -->
-            <div class="flex items-center">
-                <button onclick="toggleMenu()" aria-label="Menu" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl glass border border-brand-border hover:border-brand-500 flex flex-col items-center justify-center space-y-1.5 text-slate-200 transition shadow-lg group shrink-0">
-                    <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
-                    <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
-                    <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Menu Coulissant (Drawer 3 barres) -->
+    <!-- Menu Coulissant 3D (Porte latérale gauche) -->
     <div id="menuOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" onclick="toggleMenu()"></div>
-    <div id="menuDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] glass z-50 transform translate-x-full shadow-2xl border-l border-brand-border flex flex-col p-6 overflow-y-auto">
+    <div id="menuDrawer" class="sidebar-menu fixed top-0 left-0 h-full w-full sm:w-[400px] glass z-50 shadow-2xl border-r border-brand-border flex flex-col p-6 overflow-y-auto">
         <div class="flex items-center justify-between pb-6 border-b border-brand-border">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-bold shadow-md shadow-brand-500/20">
-                    <i class="fa-solid fa-bars text-sm"></i>
+                    <i class="fa-solid fa-door-open text-sm"></i>
                 </div>
                 <div>
-                    <span class="text-base sm:text-lg font-bold text-white block">Menu VidTry</span>
-                    <span class="text-[11px] text-slate-400">Navigation & Outils</span>
+                    <span class="text-base sm:text-lg font-bold text-white block">Porte 3D VidTry</span>
+                    <span class="text-[11px] text-slate-400">Navigation & Paramètres</span>
                 </div>
             </div>
             <button onclick="toggleMenu()" class="w-10 h-10 rounded-xl bg-brand-dark border border-brand-border text-slate-400 hover:text-white flex items-center justify-center transition">
@@ -152,11 +147,246 @@
         </div>
 
         <div class="pt-4 border-t border-brand-border text-center text-xs text-slate-500">
-            VidTry v2.8 • Secured by GitHub & Gemini
+            VidTry v3.0 3D • Secured by GitHub & Gemini
         </div>
     </div>
 
-    <!-- Modal Paramètres & Dépôt GitHub (Améliorée et Parfaitement Lisible) -->
+    <!-- Conteneur Principal (Effet Profondeur 3D .content) -->
+    <div class="content flex flex-col min-h-screen">
+        <!-- Header / Navbar -->
+        <header class="sticky top-0 z-40 glass border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/30 glow-effect shrink-0">
+                        <i class="fa-solid fa-play text-white text-base sm:text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent block truncate">VidTry</span>
+                        <span class="text-[10px] sm:text-xs block text-slate-400 font-semibold tracking-wide truncate">UNIVERSAL VIDEO DOWNLOADER</span>
+                    </div>
+                </div>
+                
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-300">
+                    <a href="#downloader" class="hover:text-brand-500 transition">Télécharger</a>
+                    <a href="#platforms" class="hover:text-brand-500 transition">Plateformes</a>
+                    <a href="#features" class="hover:text-brand-500 transition">Fonctionnalités</a>
+                    <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-1.5">
+                        <i class="fa-brands fa-github text-base"></i>
+                        <span>GitHub</span>
+                    </a>
+                </nav>
+
+                <!-- Bouton Hamburger 3D (3 barres) -->
+                <div class="flex items-center">
+                    <button onclick="toggleMenu()" aria-label="Menu" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl glass border border-brand-border hover:border-brand-500 flex flex-col items-center justify-center space-y-1.5 text-slate-200 transition shadow-lg group shrink-0">
+                        <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
+                        <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
+                        <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section avec Animations Renforcées -->
+        <section class="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden flex-1">
+            <div class="absolute inset-0 opacity-30 pointer-events-none">
+                <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-brand-600 rounded-full blur-[140px] floating"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-600 rounded-full blur-[140px] floating" style="animation-delay: 2s;"></div>
+            </div>
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6 shadow-inner animate-pulse">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Porte 3D Active • 100% Gratuit • Universel</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.15]">
+                    Téléchargez des Vidéos de <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">N'importe Quelle Source</span>
+                </h1>
+                <p class="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed px-2">
+                    Collez le lien de n'importe quelle vidéo depuis YouTube, TikTok, Instagram, Facebook, Twitter/X ou tout autre site web et téléchargez-la instantanément en HD ou en MP3.
+                </p>
+
+                <!-- Boîte de Téléchargement Principale (Sans Troncation) -->
+                <div id="downloader" class="glass p-4 sm:p-8 rounded-3xl shadow-2xl border border-brand-border max-w-3xl mx-auto text-left">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-link text-base"></i>
+                            </div>
+                            <input type="url" id="videoUrlInput" placeholder="Collez le lien URL de la vidéo (https://...)" class="w-full pl-11 pr-4 py-4 bg-brand-dark border border-brand-border rounded-2xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 font-medium">
+                        </div>
+                        <button onclick="fetchVideoInfo()" class="px-8 py-4 bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold rounded-2xl shadow-lg shadow-brand-600/40 transition flex items-center justify-center space-x-2 text-sm shrink-0">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Analyser</span>
+                        </button>
+                    </div>
+
+                    <!-- Support Plateformes & Sources Universelles -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-5 pt-5 border-t border-brand-border text-xs text-slate-400">
+                        <span class="flex items-center space-x-1.5"><i class="fa-brands fa-youtube text-red-500 text-base"></i> <span class="font-semibold text-slate-300">YouTube</span></span>
+                        <span class="flex items-center space-x-1.5"><i class="fa-brands fa-tiktok text-white text-base"></i> <span class="font-semibold text-slate-300">TikTok</span></span>
+                        <span class="flex items-center space-x-1.5"><i class="fa-brands fa-instagram text-pink-500 text-base"></i> <span class="font-semibold text-slate-300">Instagram</span></span>
+                        <span class="flex items-center space-x-1.5"><i class="fa-brands fa-facebook text-blue-500 text-base"></i> <span class="font-semibold text-slate-300">Facebook</span></span>
+                        <span class="flex items-center space-x-1.5"><i class="fa-brands fa-x-twitter text-slate-200 text-base"></i> <span class="font-semibold text-slate-300">Twitter / X</span></span>
+                        <span class="flex items-center space-x-1.5 text-brand-400 font-bold"><i class="fa-solid fa-globe text-base"></i> <span>+ Tous Sites Web</span></span>
+                    </div>
+                </div>
+
+                <!-- Résultat / Aperçu Vidéo -->
+                <div id="resultCard" class="hidden glass p-5 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border shadow-2xl transition-all duration-500">
+                    <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+                        <div class="w-full sm:w-44 h-36 sm:h-28 rounded-2xl overflow-hidden bg-brand-dark relative shrink-0 border border-brand-border shadow-inner">
+                            <img id="videoThumbnail" src="" alt="Thumbnail" class="w-full h-full object-cover">
+                            <span id="videoDurationBadge" class="absolute bottom-2 right-2 bg-black/85 text-white text-[11px] px-2 py-0.5 rounded-md font-bold">03:42</span>
+                        </div>
+                        <div class="flex-1 min-w-0 w-full">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span id="platformBadge" class="px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold uppercase">YouTube</span>
+                                <span class="text-xs text-slate-400 font-medium" id="videoQualityInfo">Qualité HD Disponible</span>
+                            </div>
+                            <h3 id="videoTitle" class="text-base sm:text-lg font-bold text-white break-words mb-1">Titre de la vidéo chargée...</h3>
+                            <p class="text-xs text-slate-400 mb-4 break-all" id="videoAuthor">Auteur / Source Officielle</p>
+
+                            <!-- Sélecteur de Format & Bouton de Téléchargement -->
+                            <div class="flex flex-wrap items-center gap-3">
+                                <select id="downloadFormat" class="bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs sm:text-sm font-bold text-slate-200 focus:outline-none">
+                                    <option value="1080p">MP4 - 1080p (HD)</option>
+                                    <option value="720p">MP4 - 720p (HD)</option>
+                                    <option value="480p">MP4 - 480p</option>
+                                    <option value="mp3">Audio - MP3 (320kbps)</option>
+                                </select>
+                                <button onclick="startDownload()" class="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30 transition text-xs sm:text-sm flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span id="downloadBtnText">Télécharger le Fichier</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barre de Progression Animée -->
+                    <div id="progressContainer" class="hidden mt-6 pt-6 border-t border-brand-border space-y-3">
+                        <div class="flex justify-between text-xs font-bold text-slate-300">
+                            <span id="progressStatusText" class="text-brand-400">Préparation du téléchargement...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="w-full bg-brand-dark rounded-full h-3 overflow-hidden border border-brand-border p-0.5">
+                            <div id="progressBar" class="bg-gradient-to-r from-brand-500 via-rose-500 to-emerald-500 h-full w-0 rounded-full transition-all duration-300 shadow-lg"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Plateformes & Sites Supportés -->
+        <section id="platforms" class="py-20 px-4 sm:px-6 bg-brand-card/60 border-y border-brand-border">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Compatibilité Universelle</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Téléchargez depuis N'importe Quel Site Web</h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">VidTry analyse et extrait des vidéos depuis des milliers de plateformes et de liens web directs avec un taux de réussite de 99.9%.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- YouTube -->
+                    <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">YouTube</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Vidéos HD, Shorts, playlists et fichiers audio MP3 en haute définition.</p>
+                    </div>
+
+                    <!-- TikTok -->
+                    <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 text-white flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">TikTok</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Téléchargez des vidéos TikTok sans filigrane (watermark) en un clin d'œil.</p>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Instagram</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Reels, Stories, publications et vidéos IGTV enregistrées en HD.</p>
+                    </div>
+
+                    <!-- Tous Sites Web -->
+                    <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Tous Sites Web</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Facebook, Twitter/X, Dailymotion, Vimeo ou n'importe quel lien vidéo web.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section id="features" class="py-20 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Pourquoi Choisir VidTry</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Fonctionnalités Clés</h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Conçu pour être le téléchargeur universel le plus rapide, fluide et fiable du web.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Vitesse Fulgurante</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Serveurs optimisés pour extraire et télécharger vos fichiers multimédias à la vitesse maximale de votre connexion.</p>
+                    </div>
+
+                    <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
+                            <i class="fa-solid fa-shield-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">100% Sécurisé & Propre</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Aucun logiciel à installer, pas de pop-ups publicitaires malveillants. Votre navigation reste totalement privée.</p>
+                    </div>
+
+                    <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Choix des Formats</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Sélectionnez la résolution idéale (1080p, 720p) ou extrayez directement la piste audio en MP3 haute qualité.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="glass border-t border-brand-border py-12 px-4 sm:px-6 mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div class="flex items-center space-x-3 justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-black text-lg">V</div>
+                    <div>
+                        <span class="text-lg font-bold tracking-wider text-white block">VidTry Video Downloader</span>
+                        <span class="text-xs text-slate-400">Universal HD & MP3 Downloader</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400">
+                    © 2025 VidTry • Tous droits réservés. Respectez les droits d'auteur des créateurs.
+                </p>
+                <div class="flex items-center space-x-6 text-slate-300 text-sm font-semibold justify-center">
+                    <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-2">
+                        <i class="fa-brands fa-github text-lg"></i>
+                        <span>GitHub Dépôt</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Paramètres & Dépôt GitHub -->
     <div id="settingsModal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="glass max-w-lg w-full p-6 sm:p-8 rounded-3xl border border-brand-border shadow-2xl relative animate-fadeIn my-8">
             <div class="flex items-center justify-between pb-4 border-b border-brand-border mb-6">
@@ -208,204 +438,6 @@
         </div>
     </div>
 
-    <!-- Hero Section avec Animations Renforcées -->
-    <section class="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
-        <div class="absolute inset-0 opacity-30 pointer-events-none">
-            <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-brand-600 rounded-full blur-[140px] floating"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-600 rounded-full blur-[140px] floating" style="animation-delay: 2s;"></div>
-        </div>
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6 shadow-inner animate-pulse">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>100% Gratuit • Universel • Sans Pub Intrusive</span>
-            </div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.15]">
-                Téléchargez des Vidéos de <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">N'importe Quelle Source</span>
-            </h1>
-            <p class="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed px-2">
-                Collez le lien de n'importe quelle vidéo depuis YouTube, TikTok, Instagram, Facebook, Twitter/X ou tout autre site web et téléchargez-la instantanément en HD ou en MP3.
-            </p>
-
-            <!-- Boîte de Téléchargement Principale (Sans Troncation) -->
-            <div id="downloader" class="glass p-4 sm:p-8 rounded-3xl shadow-2xl border border-brand-border max-w-3xl mx-auto text-left">
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <div class="relative flex-1">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                            <i class="fa-solid fa-link text-base"></i>
-                        </div>
-                        <input type="url" id="videoUrlInput" placeholder="Collez le lien URL de la vidéo (https://...)" class="w-full pl-11 pr-4 py-4 bg-brand-dark border border-brand-border rounded-2xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 font-medium">
-                    </div>
-                    <button onclick="fetchVideoInfo()" class="px-8 py-4 bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold rounded-2xl shadow-lg shadow-brand-600/40 transition flex items-center justify-center space-x-2 text-sm shrink-0">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span>Analyser</span>
-                    </button>
-                </div>
-
-                <!-- Support Plateformes & Sources Universelles -->
-                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-5 pt-5 border-t border-brand-border text-xs text-slate-400">
-                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-youtube text-red-500 text-base"></i> <span class="font-semibold text-slate-300">YouTube</span></span>
-                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-tiktok text-white text-base"></i> <span class="font-semibold text-slate-300">TikTok</span></span>
-                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-instagram text-pink-500 text-base"></i> <span class="font-semibold text-slate-300">Instagram</span></span>
-                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-facebook text-blue-500 text-base"></i> <span class="font-semibold text-slate-300">Facebook</span></span>
-                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-x-twitter text-slate-200 text-base"></i> <span class="font-semibold text-slate-300">Twitter / X</span></span>
-                    <span class="flex items-center space-x-1.5 text-brand-400 font-bold"><i class="fa-solid fa-globe text-base"></i> <span>+ Tous Sites Web</span></span>
-                </div>
-            </div>
-
-            <!-- Résultat / Aperçu Vidéo (Entièrement Animé et Responsif, Sans Troncation) -->
-            <div id="resultCard" class="hidden glass p-5 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border shadow-2xl transition-all duration-500">
-                <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
-                    <div class="w-full sm:w-44 h-36 sm:h-28 rounded-2xl overflow-hidden bg-brand-dark relative shrink-0 border border-brand-border shadow-inner">
-                        <img id="videoThumbnail" src="" alt="Thumbnail" class="w-full h-full object-cover">
-                        <span id="videoDurationBadge" class="absolute bottom-2 right-2 bg-black/85 text-white text-[11px] px-2 py-0.5 rounded-md font-bold">03:42</span>
-                    </div>
-                    <div class="flex-1 min-w-0 w-full">
-                        <div class="flex items-center space-x-2 mb-2">
-                            <span id="platformBadge" class="px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold uppercase">YouTube</span>
-                            <span class="text-xs text-slate-400 font-medium" id="videoQualityInfo">Qualité HD Disponible</span>
-                        </div>
-                        <h3 id="videoTitle" class="text-base sm:text-lg font-bold text-white break-words mb-1">Titre de la vidéo chargée...</h3>
-                        <p class="text-xs text-slate-400 mb-4 break-all" id="videoAuthor">Auteur / Source Officielle</p>
-
-                        <!-- Sélecteur de Format & Bouton de Téléchargement -->
-                        <div class="flex flex-wrap items-center gap-3">
-                            <select id="downloadFormat" class="bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs sm:text-sm font-bold text-slate-200 focus:outline-none">
-                                <option value="1080p">MP4 - 1080p (HD)</option>
-                                <option value="720p">MP4 - 720p (HD)</option>
-                                <option value="480p">MP4 - 480p</option>
-                                <option value="mp3">Audio - MP3 (320kbps)</option>
-                            </select>
-                            <button onclick="startDownload()" class="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30 transition text-xs sm:text-sm flex items-center justify-center space-x-2">
-                                <i class="fa-solid fa-download"></i>
-                                <span id="downloadBtnText">Télécharger le Fichier</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Barre de Progression Animée -->
-                <div id="progressContainer" class="hidden mt-6 pt-6 border-t border-brand-border space-y-3">
-                    <div class="flex justify-between text-xs font-bold text-slate-300">
-                        <span id="progressStatusText" class="text-brand-400">Préparation du téléchargement...</span>
-                        <span id="progressPercent">0%</span>
-                    </div>
-                    <div class="w-full bg-brand-dark rounded-full h-3 overflow-hidden border border-brand-border p-0.5">
-                        <div id="progressBar" class="bg-gradient-to-r from-brand-500 via-rose-500 to-emerald-500 h-full w-0 rounded-full transition-all duration-300 shadow-lg"></div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Plateformes & Sites Supportés -->
-    <section id="platforms" class="py-20 px-4 sm:px-6 bg-brand-card/60 border-y border-brand-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Compatibilité Universelle</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Téléchargez depuis N'importe Quel Site Web</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">VidTry analyse et extrait des vidéos depuis des milliers de plateformes et de liens web directs avec un taux de réussite de 99.9%.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- YouTube -->
-                <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
-                        <i class="fa-brands fa-youtube"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">YouTube</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Vidéos HD, Shorts, playlists et fichiers audio MP3 en haute définition.</p>
-                </div>
-
-                <!-- TikTok -->
-                <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-white/10 text-white flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">TikTok</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Téléchargez des vidéos TikTok sans filigrane (watermark) en un clin d'œil.</p>
-                </div>
-
-                <!-- Instagram -->
-                <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Instagram</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Reels, Stories, publications et vidéos IGTV enregistrées en HD.</p>
-                </div>
-
-                <!-- Tous Sites Web -->
-                <div class="glass glass-hover p-6 sm:p-8 rounded-3xl border border-brand-border text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-3xl mx-auto mb-5 shadow-inner">
-                        <i class="fa-solid fa-globe"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Tous Sites Web</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Facebook, Twitter/X, Dailymotion, Vimeo ou n'importe quel lien vidéo web.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fonctionnalités -->
-    <section id="features" class="py-20 px-4 sm:px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Pourquoi Choisir VidTry</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Fonctionnalités Clés</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Conçu pour être le téléchargeur universel le plus rapide, fluide et fiable du web.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
-                        <i class="fa-solid fa-bolt-lightning"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Vitesse Fulgurante</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Serveurs optimisés pour extraire et télécharger vos fichiers multimédias à la vitesse maximale de votre connexion.</p>
-                </div>
-
-                <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
-                        <i class="fa-solid fa-shield-check"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">100% Sécurisé & Propre</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Aucun logiciel à installer, pas de pop-ups publicitaires malveillants. Votre navigation reste totalement privée.</p>
-                </div>
-
-                <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Choix des Formats</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Sélectionnez la résolution idéale (1080p, 720p) ou extrayez directement la piste audio en MP3 haute qualité.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="glass border-t border-brand-border py-12 px-4 sm:px-6 mt-auto">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div class="flex items-center space-x-3 justify-center">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-black text-lg">V</div>
-                <div>
-                    <span class="text-lg font-bold tracking-wider text-white block">VidTry Video Downloader</span>
-                    <span class="text-xs text-slate-400">Universal HD & MP3 Downloader</span>
-                </div>
-            </div>
-            <p class="text-xs text-slate-400">
-                © 2025 VidTry • Tous droits réservés. Respectez les droits d'auteur des créateurs.
-            </p>
-            <div class="flex items-center space-x-6 text-slate-300 text-sm font-semibold justify-center">
-                <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-2">
-                    <i class="fa-brands fa-github text-lg"></i>
-                    <span>GitHub Dépôt</span>
-                </a>
-            </div>
-        </div>
-    </footer>
-
     <!-- Script JavaScript Complet & Robuste -->
     <script>
         // Initialisation au chargement
@@ -415,18 +447,21 @@
             document.getElementById('currentRepoLabel').textContent = savedRepo;
         });
 
-        // Gestion du menu hamburger coulissant
+        // Gestion du menu porte 3D
         function toggleMenu() {
             const drawer = document.getElementById('menuDrawer');
             const overlay = document.getElementById('menuOverlay');
-            const isOpen = !drawer.classList.contains('translate-x-full');
+            const body = document.body;
+            const isOpen = drawer.classList.contains('open');
 
             if (isOpen) {
-                drawer.classList.add('translate-x-full');
+                drawer.classList.remove('open');
+                body.classList.remove('menu-open');
                 overlay.classList.add('hidden');
                 setTimeout(() => overlay.classList.add('opacity-0'), 10);
             } else {
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.add('open');
+                body.classList.add('menu-open');
                 overlay.classList.remove('hidden');
                 setTimeout(() => overlay.classList.remove('opacity-0'), 10);
                 loadHistory();
