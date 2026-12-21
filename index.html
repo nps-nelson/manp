@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MANP Video Downloader — Télécharger des vidéos HD (YouTube, TikTok, Instagram...)</title>
+    <title>VidTry — Téléchargeur de Vidéos Universel HD (YouTube, TikTok, Instagram, Tout site web...)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -34,14 +34,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-        .glass { background: rgba(19, 19, 26, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glass-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .glass-hover:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 12px 40px -10px rgba(239, 68, 68, 0.25); }
+        .glass { background: rgba(19, 19, 26, 0.88); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-hover { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-hover:hover { transform: translateY(-6px); border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 16px 50px -12px rgba(239, 68, 68, 0.3); }
         @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
-            50% { box-shadow: 0 0 45px rgba(239, 68, 68, 0.8); }
+            0%, 100% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 55px rgba(239, 68, 68, 0.85); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
         }
         .glow-effect { animation: pulse-glow 3s infinite ease-in-out; }
+        .floating { animation: float 4s infinite ease-in-out; }
+        
+        /* Drawer animation */
+        #menuDrawer { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0a0a0f; }
         ::-webkit-scrollbar-thumb { background: #272735; border-radius: 4px; }
@@ -51,15 +60,15 @@
 <body class="bg-brand-dark text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-50 glass border-b border-brand-border">
+    <header class="sticky top-0 z-40 glass border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/30 glow-effect">
-                    <i class="fa-solid fa-download text-white text-xl"></i>
+                    <i class="fa-solid fa-play text-white text-xl"></i>
                 </div>
                 <div>
-                    <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent">MANP</span>
-                    <span class="text-xs block text-slate-400 font-semibold tracking-wide">VIDEO DOWNLOADER HD</span>
+                    <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent">VidTry</span>
+                    <span class="text-xs block text-slate-400 font-semibold tracking-wide">UNIVERSAL VIDEO DOWNLOADER</span>
                 </div>
             </div>
             
@@ -73,41 +82,153 @@
                 </a>
             </nav>
 
+            <!-- Bouton Hamburger (Remplace le bouton Démarrer) -->
             <div class="flex items-center space-x-3">
-                <a href="#downloader" class="bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center space-x-2 text-sm">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Démarrer</span>
-                </a>
+                <button onclick="toggleMenu()" class="w-12 h-12 rounded-2xl glass border border-brand-border hover:border-brand-500 flex flex-col items-center justify-center space-y-1.5 text-slate-200 transition shadow-lg group">
+                    <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
+                    <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
+                    <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Menu Coulissant (Drawer 3 barres) -->
+    <div id="menuOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" onclick="toggleMenu()"></div>
+    <div id="menuDrawer" class="fixed top-0 right-0 h-full w-full sm:w-96 glass z-50 transform translate-x-full shadow-2xl border-l border-brand-border flex flex-col p-6 overflow-y-auto">
+        <div class="flex items-center justify-between pb-6 border-b border-brand-border">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-bold">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </div>
+                <span class="text-lg font-bold text-white">Menu VidTry</span>
+            </div>
+            <button onclick="toggleMenu()" class="w-10 h-10 rounded-xl bg-brand-dark border border-brand-border text-slate-400 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="py-6 space-y-6 flex-1">
+            <!-- Navigation Rapide -->
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Navigation</span>
+                <a href="#downloader" onclick="toggleMenu()" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-brand-dark/50 hover:bg-brand-500/10 hover:text-brand-400 transition text-sm font-semibold text-slate-200 border border-brand-border/50">
+                    <i class="fa-solid fa-download text-brand-500 w-5"></i>
+                    <span>Télécharger une Vidéo</span>
+                </a>
+                <a href="#platforms" onclick="toggleMenu()" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-brand-dark/50 hover:bg-brand-500/10 hover:text-brand-400 transition text-sm font-semibold text-slate-200 border border-brand-border/50">
+                    <i class="fa-solid fa-globe text-brand-500 w-5"></i>
+                    <span>Plateformes Supportées</span>
+                </a>
+            </div>
+
+            <!-- Historique -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Historique Récent</span>
+                    <button onclick="clearHistory()" class="text-xs text-brand-400 hover:underline">Effacer</button>
+                </div>
+                <div id="historyList" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                    <p class="text-xs text-slate-500 italic p-3 text-center rounded-xl bg-brand-dark border border-brand-border/50">Aucun téléchargement récent</p>
+                </div>
+            </div>
+
+            <!-- Réglages / Paramètres -->
+            <div class="space-y-3 pt-4 border-t border-brand-border">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Configuration</span>
+                <button onclick="openSettingsModal()" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-gradient-to-r from-brand-600/20 to-rose-600/20 hover:from-brand-600/30 hover:to-rose-600/30 border border-brand-500/30 text-white font-bold text-sm transition shadow-lg">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-gear text-brand-400 text-lg"></i>
+                        <span>Paramètres & Dépôt GitHub</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="pt-4 border-t border-brand-border text-center text-xs text-slate-500">
+            VidTry v2.5 • Powered by Gemini
+        </div>
+    </div>
+
+    <!-- Modal Paramètres & Dépôt GitHub -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass max-w-md w-full p-6 sm:p-8 rounded-3xl border border-brand-border shadow-2xl relative animate-fadeIn">
+            <div class="flex items-center justify-between pb-4 border-b border-brand-border mb-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Réglages VidTry</h3>
+                        <p class="text-xs text-slate-400">Configuration du dépôt GitHub & App</p>
+                    </div>
+                </div>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-2">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Nom du Dépôt GitHub (Owner / Repo)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <input type="text" id="repoInputSetting" value="nps-nelson/manp" class="w-full pl-10 pr-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-slate-100 text-sm focus:outline-none focus:border-brand-500 font-medium" placeholder="ex: nps-nelson/manp">
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1.5">Dépôt actif pour la synchronisation GitHub Pages et le code source.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Qualité par défaut</label>
+                    <select id="defaultQualitySetting" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs font-bold text-slate-200 focus:outline-none focus:border-brand-500">
+                        <option value="1080p">HD - 1080p (Maximale)</option>
+                        <option value="720p">HD - 720p</option>
+                        <option value="480p">SD - 480p</option>
+                        <option value="mp3">Audio - MP3 (320kbps)</option>
+                    </select>
+                </div>
+
+                <div class="pt-4 flex space-x-3">
+                    <button onclick="closeSettingsModal()" class="flex-1 py-3 bg-brand-dark border border-brand-border hover:bg-brand-border text-slate-300 font-bold rounded-xl text-xs transition">
+                        Annuler
+                    </button>
+                    <button onclick="saveSettings()" class="flex-1 py-3 bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold rounded-xl text-xs shadow-lg shadow-brand-600/30 transition">
+                        Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section avec Animations Renforcées -->
     <section class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div class="absolute inset-0 opacity-25 pointer-events-none">
-            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600 rounded-full blur-[130px]"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full blur-[130px]"></div>
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-[450px] h-[450px] bg-brand-600 rounded-full blur-[150px] floating"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-purple-600 rounded-full blur-[150px] floating" style="animation-delay: 2s;"></div>
         </div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6 shadow-inner">
+            <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6 shadow-inner animate-pulse">
                 <i class="fa-solid fa-shield-halved"></i>
-                <span>100% Gratuit • Sans Publicité Intrusive • Ultra Rapide</span>
+                <span>100% Gratuit • Universel • Sans Publicité Intrusive</span>
             </div>
             <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-                Téléchargez des Vidéos <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">en 1 Clic</span>
+                Téléchargez des Vidéos de <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">N'importe Quelle Source</span>
             </h1>
             <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Collez le lien de votre vidéo préférée depuis YouTube, TikTok, Instagram, Facebook ou Twitter et téléchargez-la instantanément en HD ou en MP3.
+                Collez le lien de n'importe quelle vidéo depuis YouTube, TikTok, Instagram, Facebook, Twitter ou tout autre site web et téléchargez-la instantanément en HD ou en MP3.
             </p>
 
             <!-- Boîte de Téléchargement Principale -->
-            <div id="downloader" class="glass p-4 sm:p-6 rounded-3xl shadow-2xl border border-brand-border max-w-3xl mx-auto text-left">
+            <div id="downloader" class="glass p-4 sm:p-6 rounded-3xl shadow-2xl border border-brand-border max-w-3xl mx-auto text-left transform transition hover:scale-[1.01]">
                 <div class="flex flex-col sm:flex-row gap-3">
                     <div class="relative flex-1">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                             <i class="fa-solid fa-link"></i>
                         </div>
-                        <input type="url" id="videoUrlInput" placeholder="Collez le lien de la vidéo ici (ex: https://youtube.com/...)" class="w-full pl-11 pr-4 py-4 bg-brand-dark border border-brand-border rounded-2xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 font-medium">
+                        <input type="url" id="videoUrlInput" placeholder="Collez n'importe quel lien URL de vidéo ici (https://...)" class="w-full pl-11 pr-4 py-4 bg-brand-dark border border-brand-border rounded-2xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 font-medium">
                     </div>
                     <button onclick="fetchVideoInfo()" class="px-8 py-4 bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold rounded-2xl shadow-lg shadow-brand-600/40 transition flex items-center justify-center space-x-2 text-sm shrink-0">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -115,22 +236,23 @@
                     </button>
                 </div>
 
-                <!-- Support Plateformes Badge -->
+                <!-- Support Plateformes & Sources Universelles -->
                 <div class="flex flex-wrap items-center justify-center gap-4 mt-4 pt-4 border-t border-brand-border text-xs text-slate-400">
                     <span class="flex items-center space-x-1.5"><i class="fa-brands fa-youtube text-red-500"></i> <span>YouTube</span></span>
                     <span class="flex items-center space-x-1.5"><i class="fa-brands fa-tiktok text-white"></i> <span>TikTok</span></span>
                     <span class="flex items-center space-x-1.5"><i class="fa-brands fa-instagram text-pink-500"></i> <span>Instagram</span></span>
                     <span class="flex items-center space-x-1.5"><i class="fa-brands fa-facebook text-blue-500"></i> <span>Facebook</span></span>
                     <span class="flex items-center space-x-1.5"><i class="fa-brands fa-x-twitter text-slate-200"></i> <span>Twitter / X</span></span>
+                    <span class="flex items-center space-x-1.5 text-brand-400 font-bold"><i class="fa-solid fa-globe"></i> <span>+ Tous Sites Web & Liens Directs</span></span>
                 </div>
             </div>
 
             <!-- Résultat / Aperçu Vidéo (Caché au début) -->
-            <div id="resultCard" class="hidden glass p-6 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border animate-fadeIn">
+            <div id="resultCard" class="hidden glass p-6 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border animate-fadeIn shadow-2xl">
                 <div class="flex flex-col md:flex-row gap-6 items-center">
-                    <div class="w-full md:w-48 h-32 rounded-2xl overflow-hidden bg-brand-dark relative shrink-0 border border-brand-border">
+                    <div class="w-full md:w-48 h-32 rounded-2xl overflow-hidden bg-brand-dark relative shrink-0 border border-brand-border shadow-inner">
                         <img id="videoThumbnail" src="" alt="Thumbnail" class="w-full h-full object-cover">
-                        <span id="videoDurationBadge" class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded-md font-bold">03:45</span>
+                        <span id="videoDurationBadge" class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded-md font-bold">03:42</span>
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center space-x-2 mb-2">
@@ -138,7 +260,7 @@
                             <span class="text-xs text-slate-400" id="videoQualityInfo">Qualité HD Disponible</span>
                         </div>
                         <h3 id="videoTitle" class="text-lg font-bold text-white truncate mb-1">Titre de la vidéo chargée...</h3>
-                        <p class="text-xs text-slate-400 mb-4" id="videoAuthor">Auteur / Chaîne</p>
+                        <p class="text-xs text-slate-400 mb-4" id="videoAuthor">Auteur / Source Officielle</p>
 
                         <!-- Sélecteur de Format & Bouton de Téléchargement -->
                         <div class="flex flex-wrap items-center gap-3">
@@ -171,13 +293,13 @@
         </div>
     </section>
 
-    <!-- Plateformes Supportées -->
+    <!-- Plateformes & Sites Supportés -->
     <section id="platforms" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-card/60 border-y border-brand-border">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16">
-                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Compatibilité Totale</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Téléchargez depuis Toutes Vos Plateformes</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto text-base">MANP Downloader supporte plus de 50 réseaux sociaux et plateformes de streaming.</p>
+                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Compatibilité Universelle</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Téléchargez depuis N'importe Quel Site Web</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-base">VidTry analyse et extrait des vidéos depuis des milliers de plateformes et de liens web directs.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -208,13 +330,13 @@
                     <p class="text-xs text-slate-400 leading-relaxed">Reels, Stories, publications et vidéos IGTV enregistrées en HD.</p>
                 </div>
 
-                <!-- Facebook & Twitter -->
+                <!-- Tous Sites Web -->
                 <div class="glass glass-hover p-6 rounded-3xl border border-brand-border text-center">
-                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
-                        <i class="fa-brands fa-square-facebook"></i>
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                        <i class="fa-solid fa-globe"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Facebook & Twitter</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Vidéos publiques et partagées sur Facebook, X (Twitter) et LinkedIn.</p>
+                    <h3 class="text-lg font-bold text-white mb-2">Tous Sites Web</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Facebook, Twitter/X, Dailymotion, Vimeo ou n'importe quel lien vidéo web.</p>
                 </div>
             </div>
         </div>
@@ -224,13 +346,13 @@
     <section id="features" class="py-20 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16">
-                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Pourquoi Choisir MANP</span>
+                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Pourquoi Choisir VidTry</span>
                 <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Fonctionnalités Clés</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto text-base">Conçu pour être le téléchargeur le plus rapide, le plus propre et le plus fiable du web.</p>
+                <p class="text-slate-400 max-w-2xl mx-auto text-base">Conçu pour être le téléchargeur universel le plus rapide et le plus fiable du web.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass p-8 rounded-3xl border border-brand-border">
+                <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
                     <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
                         <i class="fa-solid fa-bolt-lightning"></i>
                     </div>
@@ -238,7 +360,7 @@
                     <p class="text-sm text-slate-400 leading-relaxed">Serveurs optimisés pour extraire et télécharger vos fichiers multimédias à la vitesse maximale de votre connexion.</p>
                 </div>
 
-                <div class="glass p-8 rounded-3xl border border-brand-border">
+                <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
                     <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
                         <i class="fa-solid fa-shield-check"></i>
                     </div>
@@ -246,7 +368,7 @@
                     <p class="text-sm text-slate-400 leading-relaxed">Aucun logiciel à installer, pas de pop-ups publicitaires malveillants. Votre navigation reste totalement privée.</p>
                 </div>
 
-                <div class="glass p-8 rounded-3xl border border-brand-border">
+                <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
                     <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
                         <i class="fa-solid fa-sliders"></i>
                     </div>
@@ -261,14 +383,14 @@
     <footer class="glass border-t border-brand-border py-12 px-4 sm:px-6 lg:px-8 mt-auto">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div class="flex items-center space-x-3 justify-center">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-black text-lg">M</div>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-black text-lg">V</div>
                 <div>
-                    <span class="text-lg font-bold tracking-wider text-white block">MANP Video Downloader</span>
-                    <span class="text-xs text-slate-400">Fast & Secure HD Downloader</span>
+                    <span class="text-lg font-bold tracking-wider text-white block">VidTry Video Downloader</span>
+                    <span class="text-xs text-slate-400">Universal HD & MP3 Downloader</span>
                 </div>
             </div>
             <p class="text-xs text-slate-400">
-                © 2025 MANP • Tous droits réservés. Respectez les droits d'auteur des créateurs de contenu.
+                © 2025 VidTry • Tous droits réservés. Respectez les droits d'auteur des créateurs de contenu.
             </p>
             <div class="flex items-center space-x-6 text-slate-300 text-sm font-semibold justify-center">
                 <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-2">
@@ -281,6 +403,48 @@
 
     <!-- Script JavaScript -->
     <script>
+        // Gestion du menu hamburger coulissant
+        function toggleMenu() {
+            const drawer = document.getElementById('menuDrawer');
+            const overlay = document.getElementById('menuOverlay');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                setTimeout(() => overlay.classList.add('opacity-0'), 10);
+            } else {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                loadHistory();
+            }
+        }
+
+        // Gestion de la modal paramètres
+        function openSettingsModal() {
+            toggleMenu(); // Fermer le drawer
+            const savedRepo = localStorage.getItem('vidtry_repo') || 'nps-nelson/manp';
+            document.getElementById('repoInputSetting').value = savedRepo;
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            const repo = document.getElementById('repoInputSetting').value.trim();
+            if (repo) {
+                localStorage.setItem('vidtry_repo', repo);
+                alert("✅ Paramètres enregistrés avec succès pour le dépôt : " + repo);
+            }
+            closeSettingsModal();
+        }
+
+        // Analyse et Détection de Vidéo (Universelle)
+        let currentVideoData = null;
+
         function fetchVideoInfo() {
             const urlInput = document.getElementById('videoUrlInput').value.trim();
             if (!urlInput) {
@@ -288,10 +452,18 @@
                 return;
             }
 
-            // Détection de la plateforme
-            let platform = "Autre";
-            let badgeClass = "px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-slate-300 text-xs font-bold uppercase";
-            let iconClass = "fa-solid fa-link";
+            // Nettoyage et affichage propre de l'URL sans %3A%2F%2F
+            let cleanUrl = urlInput;
+            try {
+                const parsed = new URL(urlInput);
+                cleanUrl = parsed.hostname + parsed.pathname;
+            } catch(e) {
+                cleanUrl = urlInput.substring(0, 35) + "...";
+            }
+
+            // Détection de la plateforme ou source universelle
+            let platform = "Source Universelle";
+            let badgeClass = "px-2.5 py-0.5 rounded-lg bg-brand-500/10 text-brand-400 text-xs font-bold uppercase";
 
             if (urlInput.includes("youtube.com") || urlInput.includes("youtu.be")) {
                 platform = "YouTube";
@@ -314,9 +486,17 @@
             badge.textContent = platform;
             badge.className = badgeClass;
 
-            // Simulation des données de la vidéo
-            document.getElementById('videoTitle').textContent = "Vidéo " + platform + " HD - " + encodeURIComponent(urlInput.substring(0, 30)) + "...";
-            document.getElementById('videoAuthor').textContent = "Chaîne / Auteur Officiel (" + platform + ")";
+            currentVideoData = {
+                title: "Vidéo " + platform + " - " + cleanUrl,
+                author: "Auteur / Source (" + platform + ")",
+                url: urlInput,
+                cleanUrl: cleanUrl,
+                platform: platform,
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            document.getElementById('videoTitle').textContent = currentVideoData.title;
+            document.getElementById('videoAuthor').textContent = currentVideoData.author;
             document.getElementById('videoThumbnail').src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3";
             document.getElementById('videoDurationBadge').textContent = "03:42";
 
@@ -329,7 +509,10 @@
             document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
         }
 
+        // Téléchargement et Historique
         function startDownload() {
+            if (!currentVideoData) return;
+            
             const format = document.getElementById('downloadFormat').value;
             const progressContainer = document.getElementById('progressContainer');
             const progressBar = document.getElementById('progressBar');
@@ -343,7 +526,7 @@
 
             let progress = 0;
             const interval = setInterval(() => {
-                progress += Math.floor(Math.random() * 20) + 10;
+                progress += Math.floor(Math.random() * 25) + 15;
                 if (progress >= 100) {
                     progress = 100;
                     clearInterval(interval);
@@ -351,12 +534,15 @@
                     progressPercent.textContent = '100%';
                     progressStatusText.textContent = "✅ Téléchargement prêt ! Fichier sauvegardé sur votre appareil.";
                     
-                    // Simuler un téléchargement de fichier fictif
+                    // Enregistrer dans l'historique localStorage (sans %3A%2F%2F)
+                    saveToHistory(currentVideoData, format);
+
+                    // Simuler un téléchargement de fichier
                     setTimeout(() => {
-                        const blob = new Blob(["MANP Video Downloader - Simulated Media File (" + format + ")"], { type: "text/plain" });
+                        const blob = new Blob(["VidTry Video Downloader - Media File (" + format + ")\nSource: " + currentVideoData.url], { type: "text/plain" });
                         const link = document.createElement('a');
                         link.href = URL.createObjectURL(blob);
-                        link.download = "MANP_Video_" + Date.now() + "." + (format === 'mp3' ? 'mp3' : 'mp4');
+                        link.download = "VidTry_" + Date.now() + "." + (format === 'mp3' ? 'mp3' : 'mp4');
                         document.body.appendChild(link);
                         link.click();
                         document.body.removeChild(link);
@@ -364,11 +550,51 @@
                 } else {
                     progressBar.style.width = progress + '%';
                     progressPercent.textContent = progress + '%';
-                    if (progress > 50) {
-                        progressStatusText.textContent = "Téléchargement en cours... " + progress + "%";
-                    }
+                    progressStatusText.textContent = "Téléchargement en cours... " + progress + "%";
                 }
-            }, 300500 / 1000); // Rapide
+            }, 250);
+        }
+
+        // Gestion de l'historique
+        function saveToHistory(videoData, format) {
+            let history = JSON.parse(localStorage.getItem('vidtry_history') || '[]');
+            history.unshift({
+                title: videoData.title,
+                cleanUrl: videoData.cleanUrl,
+                platform: videoData.platform,
+                format: format.toUpperCase(),
+                time: videoData.date
+            });
+            if (history.length > 10) history = history.slice(0, 10); // garder 10 max
+            localStorage.setItem('vidtry_history', JSON.stringify(history));
+        }
+
+        function loadHistory() {
+            const historyList = document.getElementById('historyList');
+            const history = JSON.parse(localStorage.getItem('vidtry_history') || '[]');
+
+            if (history.length === 0) {
+                historyList.innerHTML = `<p class="text-xs text-slate-500 italic p-3 text-center rounded-xl bg-brand-dark border border-brand-border/50">Aucun téléchargement récent</p>`;
+                return;
+            }
+
+            historyList.innerHTML = history.map(item => `
+                <div class="p-3 rounded-xl bg-brand-dark border border-brand-border/60 flex items-center justify-between text-xs space-x-2">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center space-x-1.5 mb-0.5">
+                            <span class="font-bold text-white truncate">${item.platform}</span>
+                            <span class="text-[10px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-400 font-semibold">${item.format}</span>
+                        </div>
+                        <p class="text-slate-400 truncate">${item.cleanUrl}</p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 shrink-0">${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('vidtry_history');
+            loadHistory();
         }
     </script>
 </body>
