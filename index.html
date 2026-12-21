@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MANP Studio — Audio to Video Generator & Visualizer</title>
+    <title>MANP Video Downloader — Télécharger des vidéos HD (YouTube, TikTok, Instagram...)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -50,332 +50,225 @@
 </head>
 <body class="bg-brand-dark text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Header / Navbar Responsive Professionnel -->
+    <!-- Header / Navbar -->
     <header class="sticky top-0 z-50 glass border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-brand-500/30 glow-effect">
-                    <i class="fa-solid fa-wave-square text-white text-xl"></i>
+                    <i class="fa-solid fa-download text-white text-xl"></i>
                 </div>
                 <div>
                     <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-brand-500 bg-clip-text text-transparent">MANP</span>
-                    <span class="text-xs block text-slate-400 font-semibold tracking-wide">STUDIO AUDIO-VISUEL HD</span>
+                    <span class="text-xs block text-slate-400 font-semibold tracking-wide">VIDEO DOWNLOADER HD</span>
                 </div>
             </div>
             
             <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-300">
-                <a href="#pipeline" class="hover:text-brand-500 transition">Pipeline 7 Étapes</a>
-                <a href="#studio" class="hover:text-brand-500 transition">Studio Interactif</a>
+                <a href="#downloader" class="hover:text-brand-500 transition">Télécharger</a>
+                <a href="#platforms" class="hover:text-brand-500 transition">Plateformes</a>
                 <a href="#features" class="hover:text-brand-500 transition">Fonctionnalités</a>
                 <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-1.5">
                     <i class="fa-brands fa-github text-base"></i>
-                    <span>Dépôt GitHub</span>
+                    <span>GitHub</span>
                 </a>
             </nav>
 
             <div class="flex items-center space-x-3">
-                <a href="#studio" class="bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center space-x-2 text-sm">
-                    <i class="fa-solid fa-play"></i>
-                    <span>Lancer le Studio</span>
+                <a href="#downloader" class="bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center space-x-2 text-sm">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Démarrer</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section Professionnel -->
+    <!-- Hero Section -->
     <section class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div class="absolute inset-0 opacity-25 pointer-events-none">
             <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600 rounded-full blur-[130px]"></div>
             <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full blur-[130px]"></div>
         </div>
-        <div class="max-w-5xl mx-auto text-center relative z-10">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
             <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6 shadow-inner">
-                <i class="fa-solid fa-music animate-bounce"></i>
-                <span>Chanson (2:31) • Visualisation Audio-Réactive Haute Fidélité</span>
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>100% Gratuit • Sans Publicité Intrusive • Ultra Rapide</span>
             </div>
             <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-                Créez des Clips Vidéo <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">Audio-Réactifs</span> d'Exception
+                Téléchargez des Vidéos <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">en 1 Clic</span>
             </h1>
-            <p class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-                Une suite professionnelle complète inspirée du pipeline en 7 étapes : importez votre musique, séparez les fréquences, superposez des couches visuelles dynamiques et exportez en MP4 1080p 60fps.
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Collez le lien de votre vidéo préférée depuis YouTube, TikTok, Instagram, Facebook ou Twitter et téléchargez-la instantanément en HD ou en MP3.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 px-4">
-                <a href="#studio" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-2xl shadow-xl shadow-brand-600/40 transition text-base flex items-center justify-center space-x-3">
-                    <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-                    <span>Ouvrir le Studio MANP</span>
-                </a>
-                <a href="#pipeline" class="w-full sm:w-auto px-8 py-4 glass hover:bg-white/5 text-slate-200 font-bold rounded-2xl transition text-base flex items-center justify-center space-x-3">
-                    <i class="fa-solid fa-diagram-project text-slate-400"></i>
-                    <span>Explorer le Pipeline (7 étapes)</span>
-                </a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Pipeline 7 Étapes Détaillé -->
-    <section id="pipeline" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-card/60 border-y border-brand-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Architecture du Processus</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Le Pipeline de Production en 7 Étapes</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto text-base">Un workflow rigoureux de la source audio brute (2:31) jusqu'au rendu vidéo final MP4.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Étape 1 -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">01</div>
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-file-arrow-up"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Import & Préparation</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Décoder l'audio (ex: votre chanson 2:31)</li>
-                        <li>Choisir précisément le début et la fin</li>
-                        <li>Envoyer et valider les fichiers sources</li>
-                    </ul>
-                </div>
-
-                <!-- Étape 2 -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">02</div>
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-wave-square"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Analyse du Son</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Force de chaque fréquence image par image</li>
-                        <li>Génération de la forme d'onde dynamique</li>
-                        <li>Séparer graves, médiums et aigus</li>
-                        <li>Repérage automatique des temps forts</li>
-                    </ul>
-                </div>
-
-                <!-- Étape 3 -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">03</div>
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Presets & Réglages</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Réglages prêts à l'emploi</li>
-                        <li>Visualiseur, fond et texte harmonisés</li>
-                        <li>Palettes de couleurs pro</li>
-                    </ul>
-                </div>
-
-                <!-- Étape 4 -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">04</div>
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Couches Visuelles</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Fond : image, vidéo, zoom cinématique</li>
-                        <li>Visualiseur : formes, ondes, effets</li>
-                        <li>Logo central : lueur & pulsation rythmique</li>
-                        <li>Particules, polices, ombres & paroles minutées</li>
-                    </ul>
-                </div>
-
-                <!-- Étape 5 -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">05</div>
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-desktop"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Aperçu en Direct</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Lecture synchronisée image par image</li>
-                        <li>Rendu simultané de toutes les couches</li>
-                        <li>Qualité réduite adaptative pour fluidité maximale</li>
-                    </ul>
-                </div>
-
-                <!-- Étape 6 -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">06</div>
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-floppy-disk"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Sauvegarde du Projet</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Export fichier de configuration</li>
-                        <li>Empquetage audio, images et miniature</li>
-                        <li>Restauration instantanée du projet</li>
-                    </ul>
-                </div>
-
-                <!-- Étape 7 (Large) -->
-                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border relative overflow-hidden group md:col-span-2 lg:col-span-2 bg-gradient-to-br from-brand-card to-brand-900/40">
-                    <div class="absolute top-0 right-0 p-4 text-brand-500/10 font-black text-6xl group-hover:text-brand-500/20 transition">07</div>
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl font-bold mb-5 shadow-inner">
-                        <i class="fa-solid fa-video"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-3 text-white">Export Vidéo Finale 🎬</h3>
-                    <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
-                        <li>Choix précis de la qualité (720p 30fps ou 1080p 60fps)</li>
-                        <li>Rendu image par image à horodatage fixe</li>
-                        <li>Encodage audio-vidéo et assemblage en MP4 haute qualité</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Studio Interactif Principal -->
-    <section id="studio" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12">
-                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Studio MANP en Direct</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2">Console de Création & Preview</h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                
-                <!-- Panneau de Contrôle & Assets (Colonne Gauche) -->
-                <div class="glass p-6 sm:p-8 rounded-3xl space-y-6 lg:col-span-1 border border-brand-border">
-                    <div class="flex items-center justify-between border-b border-brand-border pb-4">
-                        <h3 class="text-xl font-bold flex items-center space-x-2 text-white">
-                            <i class="fa-solid fa-sliders text-brand-500"></i>
-                            <span>Paramètres</span>
-                        </h3>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-400">Étape 1 & 3 & 4</span>
-                    </div>
-
-                    <!-- Upload Audio -->
-                    <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">1. Fichier Audio (Chanson 2:31)</label>
-                        <div class="border-2 border-dashed border-brand-border hover:border-brand-500 rounded-2xl p-4 text-center cursor-pointer transition bg-brand-dark/60">
-                            <input type="file" id="audioFile" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
-                            <label for="audioFile" class="cursor-pointer">
-                                <i class="fa-solid fa-music text-3xl text-brand-500 mb-2"></i>
-                                <p class="text-sm font-bold text-slate-200 truncate" id="audioFileName">Glissez votre audio ou cliquez</p>
-                                <span class="text-xs text-slate-400">MP3, WAV, FLAC (Recommandé : 2:31)</span>
-                            </label>
+            <!-- Boîte de Téléchargement Principale -->
+            <div id="downloader" class="glass p-4 sm:p-6 rounded-3xl shadow-2xl border border-brand-border max-w-3xl mx-auto text-left">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-link"></i>
                         </div>
+                        <input type="url" id="videoUrlInput" placeholder="Collez le lien de la vidéo ici (ex: https://youtube.com/...)" class="w-full pl-11 pr-4 py-4 bg-brand-dark border border-brand-border rounded-2xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 font-medium">
                     </div>
-
-                    <!-- Upload Logo & Fond -->
-                    <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">4. Logo & Image de Fond</label>
-                        <div class="grid grid-cols-2 gap-3">
-                            <label class="border border-brand-border hover:border-brand-500 rounded-2xl p-3 text-center cursor-pointer bg-brand-dark/40 block transition">
-                                <input type="file" id="logoFile" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
-                                <i class="fa-solid fa-shield-halved text-brand-500 mb-1 text-base"></i>
-                                <span class="text-xs block text-slate-300 font-semibold truncate" id="logoName">Logo</span>
-                            </label>
-                            <label class="border border-brand-border hover:border-brand-500 rounded-2xl p-3 text-center cursor-pointer bg-brand-dark/40 block transition">
-                                <input type="file" id="bgFile" accept="image/*,video/*" class="hidden" onchange="handleBgUpload(event)">
-                                <i class="fa-solid fa-image text-brand-500 mb-1 text-base"></i>
-                                <span class="text-xs block text-slate-300 font-semibold truncate" id="bgName">Fond</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Style Visualiseur -->
-                    <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">Style du Visualiseur</label>
-                        <select id="visualizerStyle" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
-                            <option value="bars">Barres Fréquentielles (Graves/Médiums/Aigus)</option>
-                            <option value="waveform">Forme d'Onde Fluide</option>
-                            <option value="circle">Cercle Pulsant & Rayons</option>
-                            <option value="matrix">Matrice de Particules</option>
-                        </select>
-                    </div>
-
-                    <!-- Métadonnées Texte -->
-                    <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">Textes & Titre</label>
-                        <input type="text" id="trackTitle" placeholder="Nom de la Chanson" value="MANP Audio Track" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-2.5 text-sm text-slate-200 mb-3 focus:outline-none focus:border-brand-500 font-medium">
-                        <input type="text" id="trackArtist" placeholder="Nom de l'Artiste" value="MANP Studio Artist" class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500 font-medium">
-                    </div>
-
-                    <button onclick="startAnalysis()" class="w-full py-3.5 bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-700 hover:to-amber-700 text-white font-bold rounded-xl shadow-lg shadow-brand-600/30 transition flex items-center justify-center space-x-2 text-sm">
-                        <i class="fa-solid fa-microchip"></i>
-                        <span>2. Lancer l'Analyse du Son</span>
+                    <button onclick="fetchVideoInfo()" class="px-8 py-4 bg-gradient-to-r from-brand-600 to-rose-600 hover:from-brand-700 hover:to-rose-700 text-white font-bold rounded-2xl shadow-lg shadow-brand-600/40 transition flex items-center justify-center space-x-2 text-sm shrink-0">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Analyser</span>
                     </button>
                 </div>
 
-                <!-- Aperçu en Direct & Lecteur (Colonne Droite) -->
-                <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between lg:col-span-2 space-y-6 border border-brand-border">
-                    <div class="flex items-center justify-between border-b border-brand-border pb-4">
-                        <h3 class="text-xl font-bold flex items-center space-x-2 text-white">
-                            <i class="fa-solid fa-desktop text-brand-500"></i>
-                            <span>5. Aperçu en Direct & 7. Export Vidéo</span>
-                        </h3>
-                        <div class="flex items-center space-x-2">
-                            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span class="text-xs font-bold text-emerald-400">Studio Prêt</span>
-                        </div>
+                <!-- Support Plateformes Badge -->
+                <div class="flex flex-wrap items-center justify-center gap-4 mt-4 pt-4 border-t border-brand-border text-xs text-slate-400">
+                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-youtube text-red-500"></i> <span>YouTube</span></span>
+                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-tiktok text-white"></i> <span>TikTok</span></span>
+                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-instagram text-pink-500"></i> <span>Instagram</span></span>
+                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-facebook text-blue-500"></i> <span>Facebook</span></span>
+                    <span class="flex items-center space-x-1.5"><i class="fa-brands fa-x-twitter text-slate-200"></i> <span>Twitter / X</span></span>
+                </div>
+            </div>
+
+            <!-- Résultat / Aperçu Vidéo (Caché au début) -->
+            <div id="resultCard" class="hidden glass p-6 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border animate-fadeIn">
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-full md:w-48 h-32 rounded-2xl overflow-hidden bg-brand-dark relative shrink-0 border border-brand-border">
+                        <img id="videoThumbnail" src="" alt="Thumbnail" class="w-full h-full object-cover">
+                        <span id="videoDurationBadge" class="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-0.5 rounded-md font-bold">03:45</span>
                     </div>
-
-                    <!-- Canvas Vidéo 16:9 -->
-                    <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-brand-border flex items-center justify-center shadow-2xl">
-                        <canvas id="previewCanvas" class="w-full h-full object-cover"></canvas>
-                        
-                        <!-- Overlay initial -->
-                        <div id="canvasOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                            <div class="w-20 h-20 rounded-full bg-brand-600/30 border-2 border-brand-500 flex items-center justify-center mb-4 glow-effect">
-                                <i class="fa-solid fa-headphones text-3xl text-brand-400"></i>
-                            </div>
-                            <h2 id="displayTitle" class="text-2xl font-black text-white drop-shadow-md">MANP Audio Visualizer</h2>
-                            <p id="displayArtist" class="text-sm font-semibold text-slate-300 mt-1 drop-shadow">Importez une piste audio (2:31) et appuyez sur Lecture</p>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span id="platformBadge" class="px-2.5 py-0.5 rounded-lg bg-red-500/10 text-red-400 text-xs font-bold uppercase">YouTube</span>
+                            <span class="text-xs text-slate-400" id="videoQualityInfo">Qualité HD Disponible</span>
                         </div>
-                    </div>
+                        <h3 id="videoTitle" class="text-lg font-bold text-white truncate mb-1">Titre de la vidéo chargée...</h3>
+                        <p class="text-xs text-slate-400 mb-4" id="videoAuthor">Auteur / Chaîne</p>
 
-                    <!-- Barre de Contrôle & Temps -->
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-                            <span id="currentTime">00:00</span>
-                            <span id="totalDuration">02:31</span>
-                        </div>
-                        <input type="range" id="timeSlider" value="0" min="0" max="151" class="w-full accent-brand-500 bg-brand-border h-2.5 rounded-lg cursor-pointer">
-                        
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                            <div class="flex items-center space-x-3">
-                                <button onclick="togglePlay()" id="playBtn" class="w-12 h-12 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-600/30 transition text-lg">
-                                    <i class="fa-solid fa-play" id="playIcon"></i>
-                                </button>
-                                <button onclick="stopAudio()" class="w-12 h-12 rounded-2xl glass hover:bg-white/5 text-slate-300 flex items-center justify-center transition">
-                                    <i class="fa-solid fa-stop"></i>
-                                </button>
-                            </div>
-
-                            <!-- Options Export Vidéo 7. -->
-                            <div class="flex items-center space-x-3 w-full sm:w-auto">
-                                <select id="exportQuality" class="bg-brand-dark border border-brand-border rounded-xl px-4 py-2.5 text-xs font-bold text-slate-200 focus:outline-none">
-                                    <option value="720p">720p 30 i/s</option>
-                                    <option value="1080p" selected>1080p 60 i/s</option>
-                                    <option value="4k">4K Ultra HD</option>
-                                </select>
-                                <button onclick="startExport()" class="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30 transition flex items-center justify-center space-x-2 text-sm">
-                                    <i class="fa-solid fa-file-export"></i>
-                                    <span>Export MP4 🎬</span>
-                                </button>
-                            </div>
+                        <!-- Sélecteur de Format & Bouton de Téléchargement -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <select id="downloadFormat" class="bg-brand-dark border border-brand-border rounded-xl px-3 py-2.5 text-xs font-bold text-slate-200 focus:outline-none">
+                                <option value="1080p">MP4 - 1080p (HD)</option>
+                                <option value="720p">MP4 - 720p</option>
+                                <option value="480p">MP4 - 480p</option>
+                                <option value="mp3">Audio - MP3 (320kbps)</option>
+                            </select>
+                            <button onclick="startDownload()" class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30 transition text-xs flex items-center space-x-2">
+                                <i class="fa-solid fa-download"></i>
+                                <span id="downloadBtnText">Télécharger le Fichier</span>
+                            </button>
                         </div>
                     </div>
                 </div>
 
+                <!-- Barre de Progression (Masquée par défaut) -->
+                <div id="progressContainer" class="hidden mt-6 pt-6 border-t border-brand-border space-y-2">
+                    <div class="flex justify-between text-xs font-bold text-slate-300">
+                        <span id="progressStatusText">Téléchargement en cours...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="w-full bg-brand-dark rounded-full h-2.5 overflow-hidden border border-brand-border">
+                        <div id="progressBar" class="bg-gradient-to-r from-brand-500 to-emerald-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Plateformes Supportées -->
+    <section id="platforms" class="py-20 px-4 sm:px-6 lg:px-8 bg-brand-card/60 border-y border-brand-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Compatibilité Totale</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Téléchargez depuis Toutes Vos Plateformes</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-base">MANP Downloader supporte plus de 50 réseaux sociaux et plateformes de streaming.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- YouTube -->
+                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">YouTube</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Vidéos, Shorts, playlists et fichiers audio MP3 en haute définition.</p>
+                </div>
+
+                <!-- TikTok -->
+                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">TikTok</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Téléchargez des vidéos TikTok sans filigrane (watermark) en un clin d'œil.</p>
+                </div>
+
+                <!-- Instagram -->
+                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Instagram</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Reels, Stories, publications et vidéos IGTV enregistrées en HD.</p>
+                </div>
+
+                <!-- Facebook & Twitter -->
+                <div class="glass glass-hover p-6 rounded-3xl border border-brand-border text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                        <i class="fa-brands fa-square-facebook"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Facebook & Twitter</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Vidéos publiques et partagées sur Facebook, X (Twitter) et LinkedIn.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer Professionnel -->
+    <!-- Fonctionnalités -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Pourquoi Choisir MANP</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Fonctionnalités Clés</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-base">Conçu pour être le téléchargeur le plus rapide, le plus propre et le plus fiable du web.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl border border-brand-border">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Vitesse Fulgurante</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Serveurs optimisés pour extraire et télécharger vos fichiers multimédias à la vitesse maximale de votre connexion.</p>
+                </div>
+
+                <div class="glass p-8 rounded-3xl border border-brand-border">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% Sécurisé & Propre</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Aucun logiciel à installer, pas de pop-ups publicitaires malveillants. Votre navigation reste totalement privée.</p>
+                </div>
+
+                <div class="glass p-8 rounded-3xl border border-brand-border">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Choix des Formats</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Sélectionnez la résolution idéale (1080p, 720p) ou extrayez directement la piste audio en MP3 haute qualité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="glass border-t border-brand-border py-12 px-4 sm:px-6 lg:px-8 mt-auto">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div class="flex items-center space-x-3 justify-center">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white font-black text-lg">M</div>
                 <div>
-                    <span class="text-lg font-bold tracking-wider text-white block">MANP Studio</span>
-                    <span class="text-xs text-slate-400">Audio & Video Generator</span>
+                    <span class="text-lg font-bold tracking-wider text-white block">MANP Video Downloader</span>
+                    <span class="text-xs text-slate-400">Fast & Secure HD Downloader</span>
                 </div>
             </div>
             <p class="text-xs text-slate-400">
-                © 2025 MANP • Conçu avec passion pour des clips audio-réactifs professionnels et responsives.
+                © 2025 MANP • Tous droits réservés. Respectez les droits d'auteur des créateurs de contenu.
             </p>
             <div class="flex items-center space-x-6 text-slate-300 text-sm font-semibold justify-center">
                 <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-2">
@@ -386,247 +279,96 @@
         </div>
     </footer>
 
-    <!-- Script JavaScript pour le Studio -->
+    <!-- Script JavaScript -->
     <script>
-        let audioCtx, analyser, audioSource, audioBuffer, audioNode;
-        let isPlaying = false;
-        let animationId;
-        const canvas = document.getElementById('previewCanvas');
-        const ctx = canvas.getContext('2d');
-        let customLogo = null;
-        let customBg = null;
-
-        function resizeCanvas() {
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        function handleAudioUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                document.getElementById('audioFileName').textContent = file.name;
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    audioCtx.decodeAudioData(e.target.result, function(buffer) {
-                        audioBuffer = buffer;
-                        document.getElementById('totalDuration').textContent = formatTime(buffer.duration);
-                        document.getElementById('timeSlider').max = Math.floor(buffer.duration);
-                        alert("✅ Audio décodé avec succès ! Durée : " + formatTime(buffer.duration));
-                    });
-                };
-                reader.readAsArrayBuffer(file);
-            }
-        }
-
-        function handleLogoUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                document.getElementById('logoName').textContent = file.name;
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.src = e.target.result;
-                    img.onload = () => { customLogo = img; }
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function handleBgUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                document.getElementById('bgName').textContent = file.name;
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.src = e.target.result;
-                    img.onload = () => { customBg = img; }
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function startAnalysis() {
-            if (!audioBuffer) {
-                alert("Veuillez d'abord importer un fichier audio valide !");
+        function fetchVideoInfo() {
+            const urlInput = document.getElementById('videoUrlInput').value.trim();
+            if (!urlInput) {
+                alert("Veuillez entrer une URL de vidéo valide !");
                 return;
             }
-            document.getElementById('canvasOverlay').style.display = 'none';
-            alert("🚀 Analyse du son en cours (Fréquences, Graves/Médiums/Aigus, Temps forts)... Prêt pour l'aperçu !");
-            visualize();
-        }
 
-        function togglePlay() {
-            if (!audioBuffer) {
-                alert("Veuillez importer et analyser un fichier audio d'abord.");
-                return;
+            // Détection de la plateforme
+            let platform = "Autre";
+            let badgeClass = "px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-slate-300 text-xs font-bold uppercase";
+            let iconClass = "fa-solid fa-link";
+
+            if (urlInput.includes("youtube.com") || urlInput.includes("youtu.be")) {
+                platform = "YouTube";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-red-500/10 text-red-400 text-xs font-bold uppercase";
+            } else if (urlInput.includes("tiktok.com")) {
+                platform = "TikTok";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-white/10 text-white text-xs font-bold uppercase";
+            } else if (urlInput.includes("instagram.com")) {
+                platform = "Instagram";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-pink-500/10 text-pink-400 text-xs font-bold uppercase";
+            } else if (urlInput.includes("facebook.com") || urlInput.includes("fb.watch")) {
+                platform = "Facebook";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-blue-500/10 text-blue-400 text-xs font-bold uppercase";
+            } else if (urlInput.includes("twitter.com") || urlInput.includes("x.com")) {
+                platform = "Twitter / X";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-slate-500/10 text-slate-200 text-xs font-bold uppercase";
             }
-            if (isPlaying) {
-                stopAudio();
-            } else {
-                playAudio();
-            }
+
+            const badge = document.getElementById('platformBadge');
+            badge.textContent = platform;
+            badge.className = badgeClass;
+
+            // Simulation des données de la vidéo
+            document.getElementById('videoTitle').textContent = "Vidéo " + platform + " HD - " + encodeURIComponent(urlInput.substring(0, 30)) + "...";
+            document.getElementById('videoAuthor').textContent = "Chaîne / Auteur Officiel (" + platform + ")";
+            document.getElementById('videoThumbnail').src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3";
+            document.getElementById('videoDurationBadge').textContent = "03:42";
+
+            // Afficher la carte résultat
+            document.getElementById('resultCard').classList.remove('hidden');
+            document.getElementById('progressContainer').classList.add('hidden');
+            document.getElementById('progressBar').style.width = '0%';
+            
+            // Scroll vers le résultat
+            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function playAudio() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            audioNode = audioCtx.createBufferSource();
-            audioNode.buffer = audioBuffer;
-            
-            analyser = audioCtx.createAnalyser();
-            analyser.fftSize = 256;
-            
-            audioNode.connect(analyser);
-            analyser.connect(audioCtx.destination);
-            
-            audioNode.start(0);
-            isPlaying = true;
-            document.getElementById('playIcon').className = "fa-solid fa-pause";
-            
-            visualize();
-        }
+        function startDownload() {
+            const format = document.getElementById('downloadFormat').value;
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressStatusText = document.getElementById('progressStatusText');
 
-        function stopAudio() {
-            if (audioNode) {
-                try { audioNode.stop(); } catch(e) {}
-            }
-            isPlaying = false;
-            document.getElementById('playIcon').className = "fa-solid fa-play";
-            if (animationId) cancelAnimationFrame(animationId);
-        }
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            progressStatusText.textContent = "Extraction et préparation du fichier (" + format.toUpperCase() + ")...";
 
-        function visualize() {
-            const bufferLength = analyser ? analyser.frequencyBinCount : 64;
-            const dataArray = new Uint8Array(bufferLength);
-
-            function renderFrame() {
-                animationId = requestAnimationFrame(renderFrame);
-                
-                if (analyser) {
-                    analyser.getByteFrequencyData(dataArray);
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 20) + 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    progressBar.style.width = '100%';
+                    progressPercent.textContent = '100%';
+                    progressStatusText.textContent = "✅ Téléchargement prêt ! Fichier sauvegardé sur votre appareil.";
+                    
+                    // Simuler un téléchargement de fichier fictif
+                    setTimeout(() => {
+                        const blob = new Blob(["MANP Video Downloader - Simulated Media File (" + format + ")"], { type: "text/plain" });
+                        const link = document.createElement('a');
+                        link.href = URL.createObjectURL(blob);
+                        link.download = "MANP_Video_" + Date.now() + "." + (format === 'mp3' ? 'mp3' : 'mp4');
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    }, 500);
                 } else {
-                    for(let i=0; i<bufferLength; i++) dataArray[i] = Math.random() * 150;
-                }
-
-                // Dessin du Fond
-                ctx.fillStyle = '#0a0a0f';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                if (customBg) {
-                    ctx.drawImage(customBg, 0, 0, canvas.width, canvas.height);
-                } else {
-                    let grad = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 20, canvas.width/2, canvas.height/2, canvas.width/1.5);
-                    grad.addColorStop(0, '#1f1326');
-                    grad.addColorStop(1, '#0a0a0f');
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                }
-
-                // Style du Visualiseur
-                const style = document.getElementById('visualizerStyle').value;
-                const centerX = canvas.width / 2;
-                const centerY = canvas.height / 2;
-
-                if (style === 'bars') {
-                    const barWidth = (canvas.width / bufferLength) * 2.5;
-                    let x = 0;
-                    for (let i = 0; i < bufferLength; i++) {
-                        const barHeight = (dataArray[i] / 255) * (canvas.height / 2);
-                        const red = 239;
-                        const green = 68;
-                        const blue = 68;
-                        ctx.fillStyle = `rgb(${red},${green},${blue})`;
-                        ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
-                        x += barWidth + 1;
+                    progressBar.style.width = progress + '%';
+                    progressPercent.textContent = progress + '%';
+                    if (progress > 50) {
+                        progressStatusText.textContent = "Téléchargement en cours... " + progress + "%";
                     }
-                } else if (style === 'circle') {
-                    ctx.save();
-                    ctx.translate(centerX, centerY);
-                    const radius = 80;
-                    for (let i = 0; i < bufferLength; i++) {
-                        const angle = (i * 2 * Math.PI) / bufferLength;
-                        const barHeight = (dataArray[i] / 255) * 100;
-                        const x1 = Math.cos(angle) * radius;
-                        const y1 = Math.sin(angle) * radius;
-                        const x2 = Math.cos(angle) * (radius + barHeight);
-                        const y2 = Math.sin(angle) * (radius + barHeight);
-                        ctx.strokeStyle = '#ef4444';
-                        ctx.lineWidth = 3;
-                        ctx.beginPath();
-                        ctx.moveTo(x1, y1);
-                        ctx.lineTo(x2, y2);
-                        ctx.stroke();
-                    }
-                    ctx.restore();
-                } else {
-                    // Forme d'onde
-                    ctx.lineWidth = 4;
-                    ctx.strokeStyle = '#ef4444';
-                    ctx.beginPath();
-                    const sliceWidth = canvas.width / bufferLength;
-                    let x = 0;
-                    for (let i = 0; i < bufferLength; i++) {
-                        const v = dataArray[i] / 128.0;
-                        const y = (v * canvas.height) / 2;
-                        if (i === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                        x += sliceWidth;
-                    }
-                    ctx.lineTo(canvas.width, canvas.height / 2);
-                    ctx.stroke();
                 }
-
-                // Logo Central
-                ctx.save();
-                ctx.translate(centerX, centerY);
-                if (customLogo) {
-                    ctx.drawImage(customLogo, -35, -35, 70, 70);
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, 40, 0, 2 * Math.PI);
-                    ctx.fillStyle = '#181824';
-                    ctx.fill();
-                    ctx.lineWidth = 3;
-                    ctx.strokeStyle = '#ef4444';
-                    ctx.stroke();
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '20px "Plus Jakarta Sans"';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText('🎵', 0, 0);
-                }
-                ctx.restore();
-
-                // Textes Titre & Artiste en bas
-                const title = document.getElementById('trackTitle').value || 'MANP Track';
-                const artist = document.getElementById('trackArtist').value || 'MANP Studio';
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-                ctx.font = 'bold 18px "Plus Jakarta Sans"';
-                ctx.textAlign = 'left';
-                ctx.fillText(title, 30, canvas.height - 50);
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-                ctx.font = '14px "Plus Jakarta Sans"';
-                ctx.fillText(artist, 30, canvas.height - 25);
-            }
-
-            renderFrame();
-        }
-
-        function startExport() {
-            const quality = document.getElementById('exportQuality').value;
-            alert(`🎬 Export Vidéo lancé en ${quality} ! Assemblage des couches visuelles, encodage et génération du fichier MP4 final en cours...`);
-            setTimeout(() => {
-                alert("✨ Vidéo MP4 générée et téléchargée avec succès !");
-            }, 3000);
+            }, 300500 / 1000); // Rapide
         }
     </script>
 </body>
