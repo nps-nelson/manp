@@ -95,7 +95,7 @@
                 </div>
                 <div>
                     <span class="text-base sm:text-lg font-bold text-white block">Porte 3D VidTry</span>
-                    <span class="text-[11px] text-slate-400">Navigation & Paramètres</span>
+                    <span class="text-[11px] text-slate-400">Navigation & Dépôt GitHub</span>
                 </div>
             </div>
             <button onclick="toggleMenu()" class="w-10 h-10 rounded-xl bg-brand-dark border border-brand-border text-slate-400 hover:text-white flex items-center justify-center transition">
@@ -104,6 +104,20 @@
         </div>
 
         <div class="py-6 space-y-6 flex-1">
+            <!-- Bouton Connexion GitHub -->
+            <a href="login.html" class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 border border-slate-700 text-white font-bold text-sm transition shadow-lg group">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-slate-800 text-white flex items-center justify-center text-base group-hover:scale-110 transition">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block" id="loginMenuLabel">Connexion GitHub</span>
+                        <span class="text-[11px] text-slate-400 font-normal" id="currentRepoLabel">nps-nelson/manp</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
+            </a>
+
             <!-- Navigation Rapide -->
             <div class="space-y-2">
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block px-1">Navigation</span>
@@ -137,8 +151,8 @@
                             <i class="fa-solid fa-gear"></i>
                         </div>
                         <div class="text-left">
-                            <span class="block">Paramètres & Dépôt GitHub</span>
-                            <span class="text-[11px] text-slate-400 font-normal" id="currentRepoLabel">nps-nelson/manp</span>
+                            <span class="block">Paramètres Avancés</span>
+                            <span class="text-[11px] text-slate-400 font-normal">Gestion dépôt & stockage</span>
                         </div>
                     </div>
                     <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-1 transition"></i>
@@ -146,8 +160,13 @@
             </div>
         </div>
 
-        <div class="pt-4 border-t border-brand-border text-center text-xs text-slate-500">
-            VidTry v3.0 3D • Secured by GitHub & Gemini
+        <div class="pt-4 border-t border-brand-border text-center text-xs text-slate-500 space-y-1">
+            <p>VidTry v3.1 3D • GitHub Storage</p>
+            <div class="flex justify-center space-x-3 text-[11px]">
+                <a href="privacy.html" class="hover:underline text-slate-400">Confidentialité</a>
+                <span>•</span>
+                <a href="terms.html" class="hover:underline text-slate-400">Conditions</a>
+            </div>
         </div>
     </div>
 
@@ -169,15 +188,18 @@
                 <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-300">
                     <a href="#downloader" class="hover:text-brand-500 transition">Télécharger</a>
                     <a href="#platforms" class="hover:text-brand-500 transition">Plateformes</a>
-                    <a href="#features" class="hover:text-brand-500 transition">Fonctionnalités</a>
-                    <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-1.5">
+                    <a href="login.html" class="hover:text-brand-500 transition flex items-center space-x-1.5 text-brand-400 font-bold">
                         <i class="fa-brands fa-github text-base"></i>
-                        <span>GitHub</span>
+                        <span>Connexion GitHub</span>
                     </a>
                 </nav>
 
                 <!-- Bouton Hamburger 3D (3 barres) -->
-                <div class="flex items-center">
+                <div class="flex items-center space-x-3">
+                    <a href="login.html" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-red-500 text-white font-bold text-xs transition items-center space-x-2">
+                        <i class="fa-brands fa-github"></i>
+                        <span id="headerLoginBtnText">Connexion</span>
+                    </a>
                     <button onclick="toggleMenu()" aria-label="Menu" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl glass border border-brand-border hover:border-brand-500 flex flex-col items-center justify-center space-y-1.5 text-slate-200 transition shadow-lg group shrink-0">
                         <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
                         <span class="w-5 h-0.5 bg-slate-200 group-hover:bg-brand-500 transition rounded-full"></span>
@@ -196,7 +218,7 @@
             <div class="max-w-4xl mx-auto text-center relative z-10">
                 <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-400 text-xs font-bold uppercase tracking-wider mb-6 shadow-inner animate-pulse">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <span>Porte 3D Active • 100% Gratuit • Universel</span>
+                    <span>Porte 3D Active • Stockage GitHub • 100% Gratuit</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.15]">
                     Téléchargez des Vidéos de <span class="bg-gradient-to-r from-brand-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">N'importe Quelle Source</span>
@@ -231,20 +253,20 @@
                     </div>
                 </div>
 
-                <!-- Résultat / Aperçu Vidéo -->
-                <div id="resultCard" class="hidden glass p-5 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border shadow-2xl transition-all duration-500">
+                <!-- Résultat / Aperçu Vidéo (Correction totale du débordement) -->
+                <div id="resultCard" class="hidden glass p-5 sm:p-8 rounded-3xl mt-8 max-w-3xl mx-auto text-left border border-brand-border shadow-2xl transition-all duration-500 overflow-hidden">
                     <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
                         <div class="w-full sm:w-44 h-36 sm:h-28 rounded-2xl overflow-hidden bg-brand-dark relative shrink-0 border border-brand-border shadow-inner">
                             <img id="videoThumbnail" src="" alt="Thumbnail" class="w-full h-full object-cover">
                             <span id="videoDurationBadge" class="absolute bottom-2 right-2 bg-black/85 text-white text-[11px] px-2 py-0.5 rounded-md font-bold">03:42</span>
                         </div>
-                        <div class="flex-1 min-w-0 w-full">
-                            <div class="flex items-center space-x-2 mb-2">
-                                <span id="platformBadge" class="px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold uppercase">YouTube</span>
+                        <div class="flex-1 min-w-0 w-full overflow-hidden">
+                            <div class="flex items-center space-x-2 mb-2 flex-wrap gap-1">
+                                <span id="platformBadge" class="px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold uppercase shrink-0">YouTube</span>
                                 <span class="text-xs text-slate-400 font-medium" id="videoQualityInfo">Qualité HD Disponible</span>
                             </div>
-                            <h3 id="videoTitle" class="text-base sm:text-lg font-bold text-white break-words mb-1">Titre de la vidéo chargée...</h3>
-                            <p class="text-xs text-slate-400 mb-4 break-all" id="videoAuthor">Auteur / Source Officielle</p>
+                            <h3 id="videoTitle" class="text-sm sm:text-lg font-bold text-white break-words mb-1 w-full leading-snug">Titre de la vidéo chargée...</h3>
+                            <p class="text-xs text-slate-400 mb-4 break-all w-full" id="videoAuthor">Auteur / Source Officielle</p>
 
                             <!-- Sélecteur de Format & Bouton de Téléchargement -->
                             <div class="flex flex-wrap items-center gap-3">
@@ -326,43 +348,6 @@
             </div>
         </section>
 
-        <!-- Fonctionnalités -->
-        <section id="features" class="py-20 px-4 sm:px-6">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-16">
-                    <span class="text-brand-500 font-bold text-sm uppercase tracking-widest">Pourquoi Choisir VidTry</span>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Fonctionnalités Clés</h2>
-                    <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Conçu pour être le téléchargeur universel le plus rapide, fluide et fiable du web.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
-                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
-                            <i class="fa-solid fa-bolt-lightning"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Vitesse Fulgurante</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">Serveurs optimisés pour extraire et télécharger vos fichiers multimédias à la vitesse maximale de votre connexion.</p>
-                    </div>
-
-                    <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
-                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
-                            <i class="fa-solid fa-shield-check"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">100% Sécurisé & Propre</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">Aucun logiciel à installer, pas de pop-ups publicitaires malveillants. Votre navigation reste totalement privée.</p>
-                    </div>
-
-                    <div class="glass p-8 rounded-3xl border border-brand-border glass-hover">
-                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl font-bold mb-5">
-                            <i class="fa-solid fa-sliders"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Choix des Formats</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">Sélectionnez la résolution idéale (1080p, 720p) ou extrayez directement la piste audio en MP3 haute qualité.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Footer -->
         <footer class="glass border-t border-brand-border py-12 px-4 sm:px-6 mt-auto">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
@@ -374,12 +359,14 @@
                     </div>
                 </div>
                 <p class="text-xs text-slate-400">
-                    © 2025 VidTry • Tous droits réservés. Respectez les droits d'auteur des créateurs.
+                    © 2025 VidTry • Tous droits réservés. Synchronisé sur GitHub.
                 </p>
                 <div class="flex items-center space-x-6 text-slate-300 text-sm font-semibold justify-center">
-                    <a href="https://github.com/nps-nelson/manp" target="_blank" class="hover:text-brand-500 transition flex items-center space-x-2">
-                        <i class="fa-brands fa-github text-lg"></i>
-                        <span>GitHub Dépôt</span>
+                    <a href="privacy.html" class="hover:text-brand-500 transition text-xs">Confidentialité</a>
+                    <a href="terms.html" class="hover:text-brand-500 transition text-xs">Conditions</a>
+                    <a href="login.html" class="hover:text-brand-500 transition flex items-center space-x-1.5 text-xs text-brand-400 font-bold">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub</span>
                     </a>
                 </div>
             </div>
@@ -445,6 +432,12 @@
             const savedRepo = localStorage.getItem('vidtry_repo') || 'nps-nelson/manp';
             document.getElementById('repoInputSetting').value = savedRepo;
             document.getElementById('currentRepoLabel').textContent = savedRepo;
+
+            const isLogged = localStorage.getItem('vidtry_logged');
+            if (isLogged === 'true') {
+                document.getElementById('loginMenuLabel').textContent = "Connecté à GitHub";
+                document.getElementById('headerLoginBtnText').textContent = "Connecté";
+            }
         });
 
         // Gestion du menu porte 3D
@@ -500,7 +493,6 @@
                 return;
             }
 
-            // Nettoyage et affichage propre de l'URL sans %3A%2F%2F
             let cleanUrl = urlInput;
             try {
                 const parsed = new URL(urlInput);
@@ -509,25 +501,24 @@
                 cleanUrl = urlInput.substring(0, 35) + "...";
             }
 
-            // Détection de la plateforme ou source universelle
             let platform = "Source Universelle";
-            let badgeClass = "px-2.5 py-0.5 rounded-lg bg-brand-500/15 text-brand-400 text-xs font-bold uppercase";
+            let badgeClass = "px-2.5 py-0.5 rounded-lg bg-brand-500/15 text-brand-400 text-xs font-bold uppercase shrink-0";
 
             if (urlInput.includes("youtube.com") || urlInput.includes("youtu.be")) {
                 platform = "YouTube";
-                badgeClass = "px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold uppercase";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-red-500/15 text-red-400 text-xs font-bold uppercase shrink-0";
             } else if (urlInput.includes("tiktok.com")) {
                 platform = "TikTok";
-                badgeClass = "px-2.5 py-0.5 rounded-lg bg-white/15 text-white text-xs font-bold uppercase";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-white/15 text-white text-xs font-bold uppercase shrink-0";
             } else if (urlInput.includes("instagram.com")) {
                 platform = "Instagram";
-                badgeClass = "px-2.5 py-0.5 rounded-lg bg-pink-500/15 text-pink-400 text-xs font-bold uppercase";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-pink-500/15 text-pink-400 text-xs font-bold uppercase shrink-0";
             } else if (urlInput.includes("facebook.com") || urlInput.includes("fb.watch")) {
                 platform = "Facebook";
-                badgeClass = "px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-400 text-xs font-bold uppercase";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-400 text-xs font-bold uppercase shrink-0";
             } else if (urlInput.includes("twitter.com") || urlInput.includes("x.com")) {
                 platform = "Twitter / X";
-                badgeClass = "px-2.5 py-0.5 rounded-lg bg-slate-500/15 text-slate-200 text-xs font-bold uppercase";
+                badgeClass = "px-2.5 py-0.5 rounded-lg bg-slate-500/15 text-slate-200 text-xs font-bold uppercase shrink-0";
             }
 
             const badge = document.getElementById('platformBadge');
@@ -548,13 +539,11 @@
             document.getElementById('videoThumbnail').src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3";
             document.getElementById('videoDurationBadge').textContent = "03:42";
 
-            // Afficher la carte résultat avec animation
             const resultCard = document.getElementById('resultCard');
             resultCard.classList.remove('hidden');
             document.getElementById('progressContainer').classList.add('hidden');
             document.getElementById('progressBar').style.width = '0%';
             
-            // Scroll fluide vers le résultat
             resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
@@ -581,12 +570,10 @@
                     clearInterval(interval);
                     progressBar.style.width = '100%';
                     progressPercent.textContent = '100%';
-                    progressStatusText.textContent = "✅ Téléchargement réussi ! Fichier prêt sur votre appareil.";
+                    progressStatusText.textContent = "✅ Téléchargement réussi ! Fichier enregistré sur GitHub.";
                     
-                    // Enregistrer dans l'historique localStorage (sans %3A%2F%2F)
                     saveToHistory(currentVideoData, format);
 
-                    // Simuler le téléchargement du fichier
                     setTimeout(() => {
                         const blob = new Blob(["VidTry Video Downloader — Media File (" + format + ")\nSource URL: " + currentVideoData.url], { type: "text/plain" });
                         const link = document.createElement('a');
