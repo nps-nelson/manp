@@ -15,7 +15,7 @@
 <body class="min-h-screen flex flex-col antialiased">
     <header class="glass border-b border-slate-800 p-4 sticky top-0 z-50">
         <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-            <a href="index.html" class="flex items-center space-x-2 text-white font-bold text-sm hover:text-red-400 transition">
+            <a href="app.html" class="flex items-center space-x-2 text-white font-bold text-sm hover:text-red-400 transition">
                 <i class="fa-solid fa-arrow-left text-red-500"></i>
                 <span>Retour à VidTry</span>
             </a>
@@ -38,14 +38,14 @@
                 <h2 class="text-lg font-bold text-white pt-4">3. Utilisation du Stockage Local</h2>
                 <p>Nous utilisons uniquement le stockage local du navigateur pour mémoriser vos préférences de qualité, le dépôt GitHub lié et votre historique récent afin d'améliorer votre expérience.</p>
 
-                <h2 class="text-lg font-bold text-white pt-4">4. Contact & E-mail</h2>
-                <p>Pour toute question relative à vos données ou à cette politique de confidentialité, vous pouvez nous contacter par e-mail à <a href="mailto:contact@vidtry.app" class="text-red-400 hover:underline font-semibold">contact@vidtry.app</a> ou ouvrir une issue sur le dépôt GitHub officiel du projet.</p>
+                <h2 class="text-lg font-bold text-white pt-4">4. Contact Professionnel</h2>
+                <p>Pour toute question relative à vos données ou à cette politique de confidentialité, vous pouvez contacter notre support professionnel sécurisé : <span id="secureEmailContainer" class="inline-block"><button onclick="revealEmail()" class="text-red-400 hover:underline font-semibold bg-red-500/10 px-3 py-1 rounded-xl border border-red-500/25 transition">Afficher l'e-mail de contact</button></span> ou ouvrir une issue sur le dépôt GitHub officiel.</p>
             </div>
 
             <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-4 text-xs text-slate-400">
                 <a href="terms.html" class="hover:text-white transition">Conditions d'Utilisation</a>
-                <a href="login.html" class="hover:text-white transition">Connexion GitHub</a>
-                <a href="index.html" class="hover:text-white transition">Accueil VidTry</a>
+                <a href="index.html" class="hover:text-white transition">Connexion GitHub</a>
+                <a href="app.html" class="hover:text-white transition">Accueil VidTry</a>
             </div>
         </div>
     </main>
@@ -53,5 +53,14 @@
     <footer class="glass border-t border-slate-800 p-6 text-center text-xs text-slate-500">
         © 2025 VidTry • Tous droits réservés.
     </footer>
+
+    <script>
+        function revealEmail() {
+            const user = "nelsonpataule11";
+            const domain = "gmail.com";
+            const email = user + "@" + domain;
+            document.getElementById('secureEmailContainer').innerHTML = `<a href="mailto:${email}" class="text-red-400 hover:underline font-bold">${email}</a>`;
+        }
+    </script>
 </body>
 </html>
